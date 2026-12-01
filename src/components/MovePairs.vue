@@ -2,8 +2,9 @@
 // Study view of the line as move pairs, one row per move number
 // ("1. e4 … c6", "2. d4 … d5"), with the current move's explanation below.
 // Compact mode (mobile) shows a two-row window: the current pair and the next one,
-// scrolled automatically as you step through the line.
-import { computed, nextTick, useTemplateRef, watch } from 'vue';
+// scrolled automatically as you step through the line. It can be expanded to show every move.
+import { computed, nextTick, ref, useId, useTemplateRef, watch } from 'vue';
+import UButton from '@nuxt/ui/components/Button.vue';
 import { keepPlyInView, scrollChildToTop } from '@/lib/dom.ts';
 import { moveNumber } from '@/lib/format.ts';
 import type { LineMove } from '@/types.ts';
@@ -33,6 +34,20 @@ interface PairRow {
 }
 
 const list = useTemplateRef<HTMLOListElement>('list');
+const listId = useId();
+
+/** Compact mode only: the user opened the list to see every move. */
+const isExpanded = ref(false);
+
+/** Showing the two-row window (compact and not expanded). */
+const isWindowed = computed(() => isCompact && !isExpanded.value);
+
+const listClass = computed(() => {
+  if (isWindowed.value) {
+    return 'h-16 snap-y snap-mandatory';
+  }
+  return isCompact ? 'max-h-[45dvh]' : 'max-h-[50vh]';
+});
 
 const rows = computed<PairRow[]>(() => {
   const result: PairRow[] = [];
@@ -68,25 +83,29 @@ function goToPly(target: number): void {
 /** Row (move number) that holds the current move; row 1 at the starting position. */
 const currentRow = computed(() => Math.max(1, Math.ceil(ply / 2)));
 
-watch(
-  () => ply,
-  async (value) => {
-    await nextTick();
-    if (isCompact) {
-      scrollChildToTop(list.value, `[data-row="${String(currentRow.value)}"]`);
-    } else {
-      keepPlyInView(list.value, value);
-    }
-  },
-);
+async function scrollToCurrent(): Promise<void> {
+  await nextTick();
+  if (isWindowed.value) {
+    scrollChildToTop(list.value, `[data-row="${String(currentRow.value)}"]`);
+  } else {
+    keepPlyInView(list.value, ply);
+  }
+}
+
+function toggleExpanded(): void {
+  isExpanded.value = !isExpanded.value;
+}
+
+watch([() => ply, isExpanded], scrollToCurrent);
 </script>
 
 <template>
   <div class="flex flex-col gap-3">
     <ol
+      :id="listId"
       ref="list"
       class="relative overflow-y-auto font-mono text-base"
-      :class="isCompact ? 'h-16 snap-y snap-mandatory' : 'max-h-[50vh]'"
+      :class="listClass"
       aria-label="Moves in pairs"
     >
       <li
@@ -120,6 +139,19 @@ watch(
         </button>
       </li>
     </ol>
+
+    <UButton
+      v-if="isCompact"
+      :label="isExpanded ? 'Show fewer moves' : `Show all ${String(rows.length)} moves`"
+      :icon="isExpanded ? 'i-lucide-chevron-up' : 'i-lucide-chevron-down'"
+      color="neutral"
+      variant="ghost"
+      size="sm"
+      class="-mt-2 self-center"
+      :aria-controls="listId"
+      :aria-expanded="isExpanded"
+      @click="toggleExpanded"
+    />
 
     <div class="min-h-16 rounded-md border-l-4 border-primary bg-primary/10 px-3 py-2">
       <p v-if="current === null" class="text-sm text-muted">
