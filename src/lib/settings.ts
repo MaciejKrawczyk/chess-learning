@@ -1,9 +1,10 @@
 // Trainer settings and their persistence in localStorage.
 import { pick } from './chess-helpers.ts';
-import type { Opening, Random, Settings, Side } from '../types.ts';
+import type { Opening, Random, Settings, Side, StudyListView } from '../types.ts';
 
 export const RANDOM: Random = '__random__';
 const STORAGE_KEY = 'opening-trainer';
+const STUDY_VIEW_KEY = 'opening-trainer-study-view';
 
 export const DEFAULT_SETTINGS: Readonly<Settings> = {
   opening: RANDOM,
@@ -44,4 +45,21 @@ export function chooseSide(setting: Settings['side'], opening: Opening): Side {
     return opening.side ?? 'white';
   }
   return setting;
+}
+
+/** The Study move-list view chosen last time (defaults to the annotated notes). */
+export function loadStudyListView(): StudyListView {
+  try {
+    return localStorage.getItem(STUDY_VIEW_KEY) === 'pairs' ? 'pairs' : 'notes';
+  } catch {
+    return 'notes';
+  }
+}
+
+export function saveStudyListView(view: StudyListView): void {
+  try {
+    localStorage.setItem(STUDY_VIEW_KEY, view);
+  } catch {
+    // Storage unavailable: the choice just won't persist.
+  }
 }

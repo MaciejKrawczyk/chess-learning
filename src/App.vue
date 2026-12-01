@@ -6,6 +6,7 @@ import ULink from '@nuxt/ui/components/Link.vue';
 import UTabs from '@nuxt/ui/components/Tabs.vue';
 import PracticeView from '@/components/PracticeView.vue';
 import StudyView from '@/components/StudyView.vue';
+import { releaseFocusAfterClick } from '@/lib/dom.ts';
 import { loadOpeningsFromFiles, loadOpeningsFromModules } from '@/lib/openings.ts';
 import type { AppMode, LineChoice, LoadResult, Opening } from '@/types.ts';
 import logoUrl from '@/assets/pieces/cburnett/wN.svg';
@@ -71,6 +72,7 @@ const lineCount = computed(() =>
           size="md"
           class="w-56"
           @update:model-value="onModeChange"
+          @click="releaseFocusAfterClick"
         />
         <span class="ml-auto text-sm text-muted">
           {{ openings.length }} openings · {{ lineCount }} lines

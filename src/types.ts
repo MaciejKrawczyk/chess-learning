@@ -109,3 +109,6 @@ export interface LineChoice {
 }
 
 export type AppMode = 'study' | 'practice';
+
+/** How Study mode lists the moves: annotated notes, or compact pairs ("e4 … c6"). */
+export type StudyListView = 'notes' | 'pairs';

@@ -6,6 +6,7 @@ import AnnotatedLine from '@/components/AnnotatedLine.vue';
 import ChessBoard from '@/components/ChessBoard.vue';
 import StudyContents from '@/components/StudyContents.vue';
 import { useStudy } from '@/composables/useStudy.ts';
+import { isOwnedKeyEvent } from '@/lib/dom.ts';
 import type { LineChoice, Opening, Variation } from '@/types.ts';
 
 const { openings, isActive } = defineProps<{
@@ -78,10 +79,8 @@ const KEY_ACTIONS: Readonly<Record<string, () => void>> = {
 };
 
 function onKey(event: KeyboardEvent): void {
-  const isTyping =
-    event.target instanceof Element && event.target.closest('input, select') !== null;
   const action = KEY_ACTIONS[event.key];
-  if (!isActive || isTyping || action === undefined) {
+  if (!isActive || isOwnedKeyEvent(event) || action === undefined) {
     return;
   }
   event.preventDefault();

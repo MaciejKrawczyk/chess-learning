@@ -1,13 +1,17 @@
 <script setup lang="ts">
 // Book-style view of one line: header, key ideas, the line in compact notation,
 // and every move with its explanation (like an annotated game in a chess book).
-import { computed, nextTick, useTemplateRef, watch } from 'vue';
+import { computed, nextTick, ref, useTemplateRef, watch } from 'vue';
 import UBadge from '@nuxt/ui/components/Badge.vue';
 import UCard from '@nuxt/ui/components/Card.vue';
 import ULink from '@nuxt/ui/components/Link.vue';
 import USeparator from '@nuxt/ui/components/Separator.vue';
+import UTabs from '@nuxt/ui/components/Tabs.vue';
+import MovePairs from '@/components/MovePairs.vue';
+import { keepPlyInView, releaseFocusAfterClick } from '@/lib/dom.ts';
 import { isSafeUrl, moveNumber } from '@/lib/format.ts';
-import type { Opening, Variation } from '@/types.ts';
+import { loadStudyListView, saveStudyListView } from '@/lib/settings.ts';
+import type { Opening, StudyListView, Variation } from '@/types.ts';
 
 const { opening, variation, ply } = defineProps<{
   opening: Opening;
@@ -20,9 +24,20 @@ const emit = defineEmits<{
   'go-to': [ply: number];
 }>();
 
+const VIEW_ITEMS: { label: string; value: StudyListView }[] = [
+  { label: 'Notes', value: 'notes' },
+  { label: 'Pairs', value: 'pairs' },
+];
+
 const notes = useTemplateRef<HTMLOListElement>('notes');
-/** Where the current move sits in the notes box: one third from the top. */
-const SCROLL_ANCHOR = 0.33;
+const listView = ref<StudyListView>(loadStudyListView());
+
+function onViewChange(value: string | number): void {
+  if (value === 'notes' || value === 'pairs') {
+    listView.value = value;
+    saveStudyListView(value);
+  }
+}
 
 const sideLabel = computed(() => {
   if (opening.side === null) {
@@ -44,22 +59,17 @@ function goToMove(index: number): void {
   emit('go-to', index + 1);
 }
 
+function onGoTo(value: number): void {
+  emit('go-to', value);
+}
+
 // Keep the current move's note visible while stepping through the line.
 watch(
   () => ply,
   async (value) => {
     await nextTick();
     // Scroll only the notes box (never the page), so the board stays in view.
-    const box = notes.value;
-    const item = box?.querySelector<HTMLElement>(`[data-ply="${String(value)}"]`) ?? null;
-    if (box === null || item === null) {
-      return;
-    }
-    const isAbove = item.offsetTop < box.scrollTop;
-    const isBelow = item.offsetTop + item.offsetHeight > box.scrollTop + box.clientHeight;
-    if (isAbove || isBelow) {
-      box.scrollTo({ top: item.offsetTop - box.clientHeight * SCROLL_ANCHOR, behavior: 'smooth' });
-    }
+    keepPlyInView(notes.value, value);
   },
 );
 </script>
@@ -116,11 +126,31 @@ watch(
       </p>
     </section>
 
-    <USeparator class="my-4" />
+    <div class="mt-4 flex items-center justify-between gap-2">
+      <div class="text-xs font-bold tracking-wide text-muted uppercase">Moves</div>
+      <UTabs
+        :model-value="listView"
+        :items="VIEW_ITEMS"
+        :content="false"
+        size="xs"
+        variant="pill"
+        aria-label="Move list view"
+        @update:model-value="onViewChange"
+        @click="releaseFocusAfterClick"
+      />
+    </div>
 
+    <MovePairs
+      v-if="listView === 'pairs'"
+      class="mt-3"
+      :moves="variation.moves"
+      :ply="ply"
+      @go-to="onGoTo"
+    />
     <ol
+      v-else
       ref="notes"
-      class="relative flex max-h-[60vh] flex-col gap-1 overflow-y-auto pr-1"
+      class="relative mt-3 flex max-h-[60vh] flex-col gap-1 overflow-y-auto pr-1"
       aria-label="Annotated moves"
     >
       <li

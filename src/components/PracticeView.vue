@@ -9,6 +9,7 @@ import LineInfo from '@/components/LineInfo.vue';
 import MoveList from '@/components/MoveList.vue';
 import SetupPanel from '@/components/SetupPanel.vue';
 import { useTrainer } from '@/composables/useTrainer.ts';
+import { isOwnedKeyEvent } from '@/lib/dom.ts';
 import type { LineChoice, Opening, Settings } from '@/types.ts';
 
 const { openings, isActive } = defineProps<{
@@ -97,10 +98,8 @@ function onLoadFiles(files: File[]): void {
 const KEY_ACTIONS: Readonly<Record<string, () => void>> = { ArrowLeft: undo, h: hint, f: flip };
 
 function onKey(event: KeyboardEvent): void {
-  const isTyping =
-    event.target instanceof Element && event.target.closest('input, select') !== null;
   const action = KEY_ACTIONS[event.key];
-  if (!isActive || isTyping || action === undefined) {
+  if (!isActive || isOwnedKeyEvent(event) || action === undefined) {
     return;
   }
   event.preventDefault();
