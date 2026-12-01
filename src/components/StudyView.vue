@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { onBeforeUnmount, onMounted, watch } from 'vue';
+import { computed, onBeforeUnmount, onMounted, watch } from 'vue';
 import UButton from '@nuxt/ui/components/Button.vue';
 import UKbd from '@nuxt/ui/components/Kbd.vue';
 import AnnotatedLine from '@/components/AnnotatedLine.vue';
@@ -9,6 +9,7 @@ import StudyContents from '@/components/StudyContents.vue';
 import StudyMobileContents from '@/components/StudyMobileContents.vue';
 import { useStudy } from '@/composables/useStudy.ts';
 import { isOwnedKeyEvent } from '@/lib/dom.ts';
+import { moveNumber } from '@/lib/format.ts';
 import type { LineChoice, Opening, Variation } from '@/types.ts';
 
 const { openings, isActive } = defineProps<{
@@ -21,8 +22,33 @@ const emit = defineEmits<{
   practice: [line: LineChoice];
 }>();
 
-const { opening, variation, ply, orientation, position, totalMoves, select, goTo, step, flip } =
-  useStudy();
+const {
+  opening,
+  variation,
+  ply,
+  orientation,
+  position,
+  totalMoves,
+  exploredMoves,
+  select,
+  goTo,
+  step,
+  flip,
+  legalMoves,
+  play,
+  backToLine,
+} = useStudy();
+
+/** The hand-played moves in notation, numbered from where they left the line. */
+const exploredText = computed(() =>
+  exploredMoves.value
+    .map((move, index) => {
+      const plyIndex = ply.value + index;
+      const isNumbered = index === 0 || plyIndex % 2 === 0;
+      return isNumbered ? `${moveNumber(plyIndex)}${move.san}` : move.san;
+    })
+    .join(' '),
+);
 
 // Open the first line when openings (re)load, unless the current one still exists.
 watch(
@@ -90,23 +116,23 @@ function onKey(event: KeyboardEvent): void {
 }
 
 // Touch: swipe left on the board for the next move, right for the previous one.
+// A swipe that starts on a movable piece is a drag (the board cancels the event), not a swipe.
 const SWIPE_MIN_PX = 40;
 let touchStart: { x: number; y: number } | null = null;
 
-function onTouchStart(event: TouchEvent): void {
-  const touch = event.changedTouches[0];
-  touchStart = touch === undefined ? null : { x: touch.clientX, y: touch.clientY };
+function onSwipeStart(event: PointerEvent): void {
+  const isSwipe = event.pointerType === 'touch' && !event.defaultPrevented;
+  touchStart = isSwipe ? { x: event.clientX, y: event.clientY } : null;
 }
 
-function onTouchEnd(event: TouchEvent): void {
-  const touch = event.changedTouches[0];
+function onSwipeEnd(event: PointerEvent): void {
   const start = touchStart;
   touchStart = null;
-  if (touch === undefined || start === null) {
+  if (start === null) {
     return;
   }
-  const dx = touch.clientX - start.x;
-  const isHorizontal = Math.abs(dx) > Math.abs(touch.clientY - start.y);
+  const dx = event.clientX - start.x;
+  const isHorizontal = Math.abs(dx) > Math.abs(event.clientY - start.y);
   if (isHorizontal && Math.abs(dx) >= SWIPE_MIN_PX) {
     step(dx < 0 ? 1 : -1);
   }
@@ -140,8 +166,8 @@ onBeforeUnmount(() => {
       <!-- On short phone screens the board shrinks so the controls and moves stay visible. -->
       <div
         class="mx-auto w-full max-w-[max(16rem,calc(100dvh-19rem))] lg:max-w-none"
-        @touchstart.passive="onTouchStart"
-        @touchend.passive="onTouchEnd"
+        @pointerdown="onSwipeStart"
+        @pointerup="onSwipeEnd"
       >
         <ChessBoard
           v-if="position"
@@ -149,6 +175,26 @@ onBeforeUnmount(() => {
           :orientation="orientation"
           :last-move="position.lastMove"
           :check-square="position.checkSquare"
+          :legal-moves="legalMoves"
+          @move="play"
+        />
+      </div>
+
+      <div
+        v-if="exploredMoves.length > 0"
+        class="flex items-center gap-2 rounded-md bg-elevated px-3 py-2 text-sm"
+        role="status"
+      >
+        <span class="flex min-w-0 flex-1 flex-wrap gap-x-1.5">
+          <span class="font-semibold">Off the line:</span>
+          <span class="font-mono">{{ exploredText }}</span>
+        </span>
+        <UButton
+          label="Back to line"
+          title="Return to the line (any move in the list does too)"
+          color="neutral"
+          variant="soft"
+          @click="backToLine"
         />
       </div>
 
@@ -226,7 +272,7 @@ onBeforeUnmount(() => {
 
       <p class="hidden flex-wrap items-center gap-1 text-xs text-muted lg:flex">
         Keys: <UKbd value="←" /> <UKbd value="→" /> move · <UKbd value="Home" />
-        <UKbd value="End" /> jump · <UKbd value="F" /> flip
+        <UKbd value="End" /> jump · <UKbd value="F" /> flip · drag pieces to try other moves
       </p>
     </section>
 
