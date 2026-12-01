@@ -38,7 +38,9 @@
     "test": "npm run validate && npm run test:unit",
     "check": "run-s format:check lint type-check test",
     "prepare": "husky",
-    "icons": "node scripts/build-icons.ts"
+    "icons": "node scripts/build-icons.ts",
+    "changeset": "changeset",
+    "version-packages": "changeset version && npm install --package-lock-only --ignore-scripts && prettier --write CHANGELOG.md"
   },
   "dependencies": {
     "@iconify/vue": "^5.0.5",
@@ -48,6 +50,7 @@
     "vue": "^3.5.46"
   },
   "devDependencies": {
+    "@changesets/cli": "^3.1.0",
     "@eslint/js": "^10.0.1",
     "@iconify-json/lucide": "^1.2.162",
     "@iconify/utils": "^3.1.7",

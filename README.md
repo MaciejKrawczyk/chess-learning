@@ -103,6 +103,7 @@ Included: Italian Game, Ruy Lopez, Sicilian, French, Caro-Kann, Scandinavian, Qu
 | `npm test`             | Validate openings, then run unit tests                       |
 | `npm run check`        | Everything CI runs: format, lint, types, tests               |
 | `npm run icons`        | Regenerate the bundled icon subset (after upgrading Nuxt UI) |
+| `npx changeset`        | Describe your change for the release notes                   |
 
 The built app in `dist/` is static and uses relative paths, so it can be hosted anywhere (for example GitHub Pages).
 
@@ -113,6 +114,7 @@ The built app in `dist/` is static and uses relative paths, so it can be hosted 
 - **Prettier** formats all code.
 - **Husky** pre-commit hook: lints and formats staged files, validates changed openings, then type-checks and runs the unit tests. A commit that fails any of these is blocked.
 - **CI** (GitHub Actions) runs the same checks plus a production build on every push and pull request.
+- **Releases** use [Changesets](https://github.com/changesets/changesets). Each pull request adds a short note in `.changeset/`. A bot pull request then bumps the version and generates [`CHANGELOG.md`](CHANGELOG.md), and merging it tags the release. See [`.changeset/README.md`](.changeset/README.md).
 
 ## Board look and piece sets
 

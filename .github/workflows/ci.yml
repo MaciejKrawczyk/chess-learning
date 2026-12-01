@@ -13,6 +13,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          # Full history, so `changeset status` can compare with main.
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: 24
@@ -23,3 +26,9 @@ jobs:
         run: npm run check
       - name: Production build
         run: npm run build-only
+      - name: Require a changeset
+        # Every pull request must describe its change for the release notes
+        # (`npx changeset`, or `npx changeset --empty` for internal changes).
+        # The release pull request itself consumes the changesets, so it is skipped.
+        if: github.event_name == 'pull_request' && github.head_ref != 'changeset-release/main'
+        run: npx changeset status --since=origin/main

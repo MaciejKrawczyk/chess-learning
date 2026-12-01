@@ -27,6 +27,7 @@ It has two modes: **Study** (read a line move by move) and **Practice** (play th
 - Import Nuxt UI components explicitly (`import UButton from '@nuxt/ui/components/Button.vue'`). Auto-imports are disabled on purpose.
 - Code in `src/lib/` must not import Vue, Vite features or the `@/` alias, because Node runs it directly in the validator and tests. Use relative imports with `.ts` extensions.
 - Formatting is Prettier's job: run `npm run format`.
+- Add a changeset for user-visible changes (`npx changeset`, or write `.changeset/<name>.md` with front matter `'chess-opening-trainer': patch|minor|major`). Never edit `CHANGELOG.md` by hand; it is generated.
 
 ## Adding or editing openings
 
