@@ -97,7 +97,9 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div class="grid gap-6 lg:grid-cols-[16rem_minmax(0,34rem)_minmax(0,1fr)]">
+  <div
+    class="grid gap-6 lg:grid-cols-[16rem_minmax(0,34rem)_minmax(0,1fr)] 2xl:grid-cols-[18rem_minmax(0,44rem)_minmax(0,1fr)]"
+  >
     <StudyContents :openings="openings" :current-variation="variation" @choose-line="onSelect" />
 
     <section class="flex flex-col gap-3 lg:sticky lg:top-4 lg:self-start">

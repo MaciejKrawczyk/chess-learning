@@ -59,7 +59,7 @@ const lineCount = computed(() =>
 <template>
   <UApp>
     <header class="border-b border-default bg-elevated">
-      <div class="mx-auto flex max-w-7xl flex-wrap items-center gap-4 px-4 py-2">
+      <div class="mx-auto flex max-w-[110rem] flex-wrap items-center gap-4 px-4 py-2">
         <div class="flex items-center gap-2 text-lg font-extrabold">
           <img :src="logoUrl" alt="" class="size-8" />
           Opening Trainer
@@ -78,7 +78,7 @@ const lineCount = computed(() =>
       </div>
     </header>
 
-    <main class="mx-auto flex max-w-7xl flex-col gap-4 px-4 py-6">
+    <main class="mx-auto flex max-w-[110rem] flex-col gap-4 px-4 py-6">
       <UAlert
         v-if="loadErrors.length > 0"
         color="error"
