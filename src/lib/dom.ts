@@ -37,3 +37,11 @@ export function releaseFocusAfterClick(event: MouseEvent): void {
     document.activeElement.blur();
   }
 }
+
+/** Smoothly scrolls `box` (never the page) so its child matching `selector` is at the top. */
+export function scrollChildToTop(box: HTMLElement | null, selector: string): void {
+  const child = box?.querySelector<HTMLElement>(selector) ?? null;
+  if (box !== null) {
+    box.scrollTo({ top: child === null ? 0 : child.offsetTop, behavior: 'smooth' });
+  }
+}

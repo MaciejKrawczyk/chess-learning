@@ -60,27 +60,27 @@ const lineCount = computed(() =>
 <template>
   <UApp>
     <header class="border-b border-default bg-elevated">
-      <div class="mx-auto flex max-w-[110rem] flex-wrap items-center gap-4 px-4 py-2">
-        <div class="flex items-center gap-2 text-lg font-extrabold">
-          <img :src="logoUrl" alt="" class="size-8" />
-          Opening Trainer
+      <div class="mx-auto flex max-w-[110rem] items-center gap-3 px-3 py-2 sm:gap-4 sm:px-4">
+        <div class="flex shrink-0 items-center gap-2 text-lg font-extrabold">
+          <img :src="logoUrl" alt="Opening Trainer" class="size-8" />
+          <span class="hidden sm:inline">Opening Trainer</span>
         </div>
         <UTabs
           :model-value="mode"
           :items="MODE_ITEMS"
           :content="false"
           size="md"
-          class="w-56"
+          class="w-full max-w-56"
           @update:model-value="onModeChange"
           @click="releaseFocusAfterClick"
         />
-        <span class="ml-auto text-sm text-muted">
+        <span class="ml-auto hidden text-sm text-muted sm:inline">
           {{ openings.length }} openings · {{ lineCount }} lines
         </span>
       </div>
     </header>
 
-    <main class="mx-auto flex max-w-[110rem] flex-col gap-4 px-4 py-6">
+    <main class="mx-auto flex max-w-[110rem] flex-col gap-4 px-3 py-4 sm:px-4 sm:py-6">
       <UAlert
         v-if="loadErrors.length > 0"
         color="error"

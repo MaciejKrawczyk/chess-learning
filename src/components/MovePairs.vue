@@ -1,15 +1,19 @@
 <script setup lang="ts">
-// Compact Study view: the line as move pairs, one row per move number
+// Study view of the line as move pairs, one row per move number
 // ("1. e4 … c6", "2. d4 … d5"), with the current move's explanation below.
+// Compact mode (mobile) shows a two-row window: the current pair and the next one,
+// scrolled automatically as you step through the line.
 import { computed, nextTick, useTemplateRef, watch } from 'vue';
-import { keepPlyInView } from '@/lib/dom.ts';
+import { keepPlyInView, scrollChildToTop } from '@/lib/dom.ts';
 import { moveNumber } from '@/lib/format.ts';
 import type { LineMove } from '@/types.ts';
 
-const { moves, ply } = defineProps<{
+const { moves, ply, isCompact } = defineProps<{
   moves: LineMove[];
   /** Half-moves played on the board; move index `ply - 1` is the current one. */
   ply: number;
+  /** Show only the current pair and the next one (mobile). */
+  isCompact?: boolean;
 }>();
 
 const emit = defineEmits<{
@@ -61,11 +65,18 @@ function goToPly(target: number): void {
   emit('go-to', target);
 }
 
+/** Row (move number) that holds the current move; row 1 at the starting position. */
+const currentRow = computed(() => Math.max(1, Math.ceil(ply / 2)));
+
 watch(
   () => ply,
   async (value) => {
     await nextTick();
-    keepPlyInView(list.value, value);
+    if (isCompact) {
+      scrollChildToTop(list.value, `[data-row="${String(currentRow.value)}"]`);
+    } else {
+      keepPlyInView(list.value, value);
+    }
   },
 );
 </script>
@@ -74,13 +85,15 @@ watch(
   <div class="flex flex-col gap-3">
     <ol
       ref="list"
-      class="relative max-h-[50vh] overflow-y-auto font-mono text-base"
+      class="relative overflow-y-auto font-mono text-base"
+      :class="isCompact ? 'h-16 snap-y snap-mandatory' : 'max-h-[50vh]'"
       aria-label="Moves in pairs"
     >
       <li
         v-for="row in rows"
         :key="row.number"
-        class="grid grid-cols-[3rem_minmax(0,6rem)_1.5rem_minmax(0,6rem)] items-center rounded px-2 py-0.5 odd:bg-elevated/40"
+        :data-row="row.number"
+        class="snap-start grid grid-cols-[3rem_minmax(0,6rem)_1.5rem_minmax(0,6rem)] items-center rounded px-2 py-0.5 odd:bg-elevated/40"
       >
         <span class="text-muted">{{ row.number }}.</span>
         <button

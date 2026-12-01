@@ -126,54 +126,57 @@ watch(
       </p>
     </section>
 
-    <div class="mt-4 flex items-center justify-between gap-2">
-      <div class="text-xs font-bold tracking-wide text-muted uppercase">Moves</div>
-      <UTabs
-        :model-value="listView"
-        :items="VIEW_ITEMS"
-        :content="false"
-        size="xs"
-        variant="pill"
-        aria-label="Move list view"
-        @update:model-value="onViewChange"
-        @click="releaseFocusAfterClick"
-      />
-    </div>
+    <!-- On phones the compact pairs under the board replace this list. -->
+    <div class="hidden lg:block">
+      <div class="mt-4 flex items-center justify-between gap-2">
+        <div class="text-xs font-bold tracking-wide text-muted uppercase">Moves</div>
+        <UTabs
+          :model-value="listView"
+          :items="VIEW_ITEMS"
+          :content="false"
+          size="xs"
+          variant="pill"
+          aria-label="Move list view"
+          @update:model-value="onViewChange"
+          @click="releaseFocusAfterClick"
+        />
+      </div>
 
-    <MovePairs
-      v-if="listView === 'pairs'"
-      class="mt-3"
-      :moves="variation.moves"
-      :ply="ply"
-      @go-to="onGoTo"
-    />
-    <ol
-      v-else
-      ref="notes"
-      class="relative mt-3 flex max-h-[60vh] flex-col gap-1 overflow-y-auto pr-1"
-      aria-label="Annotated moves"
-    >
-      <li
-        v-for="(move, index) in variation.moves"
-        :key="index"
-        :data-ply="index + 1"
-        class="rounded-md border-l-4 px-3 py-2 transition-colors"
-        :class="
-          index === ply - 1
-            ? 'border-primary bg-primary/10'
-            : 'border-transparent hover:bg-elevated/60'
-        "
+      <MovePairs
+        v-if="listView === 'pairs'"
+        class="mt-3"
+        :moves="variation.moves"
+        :ply="ply"
+        @go-to="onGoTo"
+      />
+      <ol
+        v-else
+        ref="notes"
+        class="relative mt-3 flex max-h-[60vh] flex-col gap-1 overflow-y-auto pr-1"
+        aria-label="Annotated moves"
       >
-        <button type="button" class="w-full text-left" @click="() => goToMove(index)">
-          <span class="font-mono font-bold">
-            <span class="text-muted">{{ moveNumber(index) }}</span> {{ move.san }}
-          </span>
-          <span v-if="move.explanation !== ''" class="mt-0.5 block text-sm leading-relaxed">
-            {{ move.explanation }}
-          </span>
-        </button>
-      </li>
-    </ol>
+        <li
+          v-for="(move, index) in variation.moves"
+          :key="index"
+          :data-ply="index + 1"
+          class="rounded-md border-l-4 px-3 py-2 transition-colors"
+          :class="
+            index === ply - 1
+              ? 'border-primary bg-primary/10'
+              : 'border-transparent hover:bg-elevated/60'
+          "
+        >
+          <button type="button" class="w-full text-left" @click="() => goToMove(index)">
+            <span class="font-mono font-bold">
+              <span class="text-muted">{{ moveNumber(index) }}</span> {{ move.san }}
+            </span>
+            <span v-if="move.explanation !== ''" class="mt-0.5 block text-sm leading-relaxed">
+              {{ move.explanation }}
+            </span>
+          </button>
+        </li>
+      </ol>
+    </div>
 
     <template v-if="opening.sources.length > 0">
       <USeparator class="my-4" />

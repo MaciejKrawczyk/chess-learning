@@ -47,12 +47,12 @@ export function chooseSide(setting: Settings['side'], opening: Opening): Side {
   return setting;
 }
 
-/** The Study move-list view chosen last time (defaults to the annotated notes). */
+/** The Study move-list view chosen last time (defaults to the compact pairs). */
 export function loadStudyListView(): StudyListView {
   try {
-    return localStorage.getItem(STUDY_VIEW_KEY) === 'pairs' ? 'pairs' : 'notes';
+    return localStorage.getItem(STUDY_VIEW_KEY) === 'notes' ? 'notes' : 'pairs';
   } catch {
-    return 'notes';
+    return 'pairs';
   }
 }
 
