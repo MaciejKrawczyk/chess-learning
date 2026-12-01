@@ -72,22 +72,43 @@ export interface LinePosition {
   board: BoardMatrix;
   checkSquare: Square | null;
   lastMove: Move | null;
+  /** FEN of the position, so a game can continue from it. */
+  fen: string;
+}
+
+/** The current position of a game, as shown on the board. */
+export function positionOf(chess: Chess, lastMove: Move | null): LinePosition {
+  return { board: chess.board(), checkSquare: kingInCheck(chess), lastMove, fen: chess.fen() };
+}
+
+/** Legal moves from a square, one per target square (promotions are not listed four times). */
+export function legalMovesFrom(chess: Chess, square: Square): Move[] {
+  const seen = new Set<Square>();
+  const moves: Move[] = [];
+  for (const { from, to } of chess.moves({ square, verbose: true })) {
+    if (!seen.has(to)) {
+      seen.add(to);
+      moves.push({ from, to });
+    }
+  }
+  return moves;
+}
+
+/** A queen for a pawn reaching the last rank, otherwise nothing. */
+export function autoPromotion(chess: Chess, move: Move): LineMove['promotion'] {
+  return isPromotionMove(chess, move) ? 'q' : undefined;
 }
 
 /** Every position of a line, from the start (index 0) to after the last move. */
 export function linePositions(variation: Variation): LinePosition[] {
   const chess = new Chess();
-  const positions: LinePosition[] = [{ board: chess.board(), checkSquare: null, lastMove: null }];
+  const positions: LinePosition[] = [positionOf(chess, null)];
   for (const move of variation.moves) {
     const played = tryChessMove(chess, move, move.promotion);
     if (played === null) {
       return positions; // lines are validated on load, so this does not happen
     }
-    positions.push({
-      board: chess.board(),
-      checkSquare: kingInCheck(chess),
-      lastMove: { from: played.from, to: played.to },
-    });
+    positions.push(positionOf(chess, { from: played.from, to: played.to }));
   }
   return positions;
 }
