@@ -5,6 +5,29 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [2.0.0] - 2026-12-01
+
+### Added
+
+- **Study mode**: read an opening like a chess book. It has a table of contents, a board you step through (buttons, arrow keys, Home/End), the main line in compact notation, every move with its explanation, the key ideas and the sources. "Practice this line" jumps to Practice mode on the same line and side.
+- Strict code-quality tooling:
+  - ESLint following the NASA Power of 10 rules and Rust-style safety rules, using only built-in rules (see `docs/CODE_QUALITY.md`);
+  - Prettier;
+  - a Husky + lint-staged pre-commit hook;
+  - CI running format, lint, type check, tests and build.
+- Unit tests for the opening loader and helpers.
+
+### Changed
+
+- Rewritten as a Vue 3 + TypeScript + Vite app with Nuxt UI components.
+- chess.js is now a Git dependency (`github:jhlywa/chess.js#v1.4.0`) instead of a vendored copy.
+- Opening files are bundled by Vite from `openings/`; `openings/index.json` and the custom Node server are gone.
+- Icons are bundled locally; the app makes no third-party requests at runtime.
+
+### Fixed
+
+- The bug-report issue template was invalid YAML.
+
 ## [1.0.0] - 2026-12-01
 
 ### Added
@@ -15,5 +38,6 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - JSON Schema, validator (`npm run validate`) and a zero-dependency dev server.
 - Guide for AI agents and contributors on writing opening files, with trusted sources.
 
-[Unreleased]: https://github.com/MaciejKrawczyk/chess-learning/compare/v1.0.0...HEAD
+[Unreleased]: https://github.com/MaciejKrawczyk/chess-learning/compare/v2.0.0...HEAD
+[2.0.0]: https://github.com/MaciejKrawczyk/chess-learning/compare/v1.0.0...v2.0.0
 [1.0.0]: https://github.com/MaciejKrawczyk/chess-learning/releases/tag/v1.0.0

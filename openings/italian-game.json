@@ -8,8 +8,14 @@
   "tags": ["e4", "open game", "beginner-friendly"],
   "sources": [
     { "title": "Wikipedia – Italian Game", "url": "https://en.wikipedia.org/wiki/Italian_Game" },
-    { "title": "Lichess – Italian Game (opening page + explorer)", "url": "https://lichess.org/opening/Italian_Game" },
-    { "title": "Wikibooks – Chess Opening Theory: 3.Bc4", "url": "https://en.wikibooks.org/wiki/Chess_Opening_Theory/1._e4/1...e5/2._Nf3/2...Nc6/3._Bc4" }
+    {
+      "title": "Lichess – Italian Game (opening page + explorer)",
+      "url": "https://lichess.org/opening/Italian_Game"
+    },
+    {
+      "title": "Wikibooks – Chess Opening Theory: 3.Bc4",
+      "url": "https://en.wikibooks.org/wiki/Chess_Opening_Theory/1._e4/1...e5/2._Nf3/2...Nc6/3._Bc4"
+    }
   ],
   "variations": [
     {
@@ -18,22 +24,64 @@
       "eco": "C54",
       "description": "White builds a big centre with c3 and d4; Black counters by hitting the centre and trading pieces.",
       "moves": [
-        { "san": "e4", "explanation": "Occupies the centre and opens lines for the queen and the light-squared bishop." },
-        { "san": "e5", "explanation": "Black claims an equal share of the centre and frees the f8-bishop." },
-        { "san": "Nf3", "explanation": "Develops with tempo by attacking the e5-pawn and prepares castling." },
-        { "san": "Nc6", "explanation": "The most natural defence of e5, developing a piece toward the centre." },
-        { "san": "Bc4", "explanation": "The Italian bishop: it controls d5 and aims at f7, Black's weakest square." },
-        { "san": "Bc5", "explanation": "Giuoco Piano: Black mirrors White, placing the bishop on an active diagonal toward f2." },
-        { "san": "c3", "explanation": "Prepares d4 to build a full pawn centre and opens a diagonal for the queen." },
-        { "san": "Nf6", "explanation": "Counter-attacks e4 and develops, so White must decide how to push d4." },
-        { "san": "d4", "explanation": "The thematic central break, attacking the c5-bishop indirectly and the e5-pawn." },
-        { "san": "exd4", "explanation": "Black gives up the centre point to avoid being pushed back after d5 or dxe5." },
-        { "san": "cxd4", "explanation": "Recapturing toward the centre: White now has the classical e4+d4 pawn duo." },
-        { "san": "Bb4+", "explanation": "The bishop is attacked, so it steps away with check, gaining time." },
+        {
+          "san": "e4",
+          "explanation": "Occupies the centre and opens lines for the queen and the light-squared bishop."
+        },
+        {
+          "san": "e5",
+          "explanation": "Black claims an equal share of the centre and frees the f8-bishop."
+        },
+        {
+          "san": "Nf3",
+          "explanation": "Develops with tempo by attacking the e5-pawn and prepares castling."
+        },
+        {
+          "san": "Nc6",
+          "explanation": "The most natural defence of e5, developing a piece toward the centre."
+        },
+        {
+          "san": "Bc4",
+          "explanation": "The Italian bishop: it controls d5 and aims at f7, Black's weakest square."
+        },
+        {
+          "san": "Bc5",
+          "explanation": "Giuoco Piano: Black mirrors White, placing the bishop on an active diagonal toward f2."
+        },
+        {
+          "san": "c3",
+          "explanation": "Prepares d4 to build a full pawn centre and opens a diagonal for the queen."
+        },
+        {
+          "san": "Nf6",
+          "explanation": "Counter-attacks e4 and develops, so White must decide how to push d4."
+        },
+        {
+          "san": "d4",
+          "explanation": "The thematic central break, attacking the c5-bishop indirectly and the e5-pawn."
+        },
+        {
+          "san": "exd4",
+          "explanation": "Black gives up the centre point to avoid being pushed back after d5 or dxe5."
+        },
+        {
+          "san": "cxd4",
+          "explanation": "Recapturing toward the centre: White now has the classical e4+d4 pawn duo."
+        },
+        {
+          "san": "Bb4+",
+          "explanation": "The bishop is attacked, so it steps away with check, gaining time."
+        },
         { "san": "Bd2", "explanation": "Blocks the check calmly and offers to trade the bishops." },
         { "san": "Bxd2+", "explanation": "Black trades to reduce White's attacking potential." },
-        { "san": "Nbxd2", "explanation": "Recaptures with a developing move, keeping protection of e4." },
-        { "san": "d5", "explanation": "The key freeing move: Black strikes at e4 and breaks White's ideal centre." }
+        {
+          "san": "Nbxd2",
+          "explanation": "Recaptures with a developing move, keeping protection of e4."
+        },
+        {
+          "san": "d5",
+          "explanation": "The key freeing move: Black strikes at e4 and breaks White's ideal centre."
+        }
       ]
     },
     {
@@ -42,21 +90,42 @@
       "eco": "C53",
       "description": "The modern, slow approach played by top grandmasters: White keeps tension, castles, and manoeuvres before striking with d4 later.",
       "moves": [
-        { "san": "e4", "explanation": "Occupies the centre and opens lines for the queen and bishop." },
+        {
+          "san": "e4",
+          "explanation": "Occupies the centre and opens lines for the queen and bishop."
+        },
         { "san": "e5", "explanation": "Black stakes an equal claim in the centre." },
         { "san": "Nf3", "explanation": "Develops and attacks the e5-pawn." },
         { "san": "Nc6", "explanation": "Defends e5 while developing." },
         { "san": "Bc4", "explanation": "Aims at f7 and controls the d5-square." },
         { "san": "Bc5", "explanation": "Black places the bishop actively, eyeing f2." },
-        { "san": "c3", "explanation": "Prepares d4 and gives the bishop on c4 a retreat square on b3 later." },
+        {
+          "san": "c3",
+          "explanation": "Prepares d4 and gives the bishop on c4 a retreat square on b3 later."
+        },
         { "san": "Nf6", "explanation": "Develops and pressures e4." },
-        { "san": "d3", "explanation": "Pianissimo ('very quiet'): White solidly defends e4 and keeps the d4 break in reserve." },
-        { "san": "d6", "explanation": "Black mirrors with a solid pawn chain, supporting e5 and opening the c8-bishop." },
+        {
+          "san": "d3",
+          "explanation": "Pianissimo ('very quiet'): White solidly defends e4 and keeps the d4 break in reserve."
+        },
+        {
+          "san": "d6",
+          "explanation": "Black mirrors with a solid pawn chain, supporting e5 and opening the c8-bishop."
+        },
         { "san": "O-O", "explanation": "King safety first; the rook may come to e1." },
         { "san": "O-O", "explanation": "Black also castles before committing to a plan." },
-        { "san": "Re1", "explanation": "Supports e4 and prepares Nbd2-f1-g3, the typical Italian knight manoeuvre." },
-        { "san": "a6", "explanation": "Gives the c5-bishop a retreat on a7 so it cannot be hit by b4 or d4." },
-        { "san": "Bb3", "explanation": "Pre-emptively retreats from ...Na5 or ...d5 attacks while keeping the diagonal." },
+        {
+          "san": "Re1",
+          "explanation": "Supports e4 and prepares Nbd2-f1-g3, the typical Italian knight manoeuvre."
+        },
+        {
+          "san": "a6",
+          "explanation": "Gives the c5-bishop a retreat on a7 so it cannot be hit by b4 or d4."
+        },
+        {
+          "san": "Bb3",
+          "explanation": "Pre-emptively retreats from ...Na5 or ...d5 attacks while keeping the diagonal."
+        },
         { "san": "Ba7", "explanation": "Tucks the bishop safely on a7, still pointing at f2." }
       ]
     },
@@ -71,20 +140,50 @@
         { "san": "Nf3", "explanation": "Develops and attacks e5." },
         { "san": "Nc6", "explanation": "Defends e5." },
         { "san": "Bc4", "explanation": "Targets the f7-square." },
-        { "san": "Nf6", "explanation": "Two Knights Defense: a sharper choice that counter-attacks e4 instead of placing the bishop on c5." },
-        { "san": "Ng5", "explanation": "Double attack on f7 with knight and bishop; it breaks the 'don't move a piece twice' rule for a concrete reason." },
-        { "san": "d5", "explanation": "The main defence: Black blocks the bishop's diagonal toward f7." },
-        { "san": "exd5", "explanation": "White wins the d5-pawn and keeps the diagonal half-open." },
-        { "san": "Na5", "explanation": "Avoids the dangerous 5...Nxd5 (Fried Liver) and hits the c4-bishop, gambiting a pawn for tempo." },
-        { "san": "Bb5+", "explanation": "The bishop moves away with check, keeping the extra pawn." },
-        { "san": "c6", "explanation": "Blocks the check and attacks both the bishop and the d5-pawn." },
-        { "san": "dxc6", "explanation": "White grabs a second pawn; Black will get strong piece activity in return." },
+        {
+          "san": "Nf6",
+          "explanation": "Two Knights Defense: a sharper choice that counter-attacks e4 instead of placing the bishop on c5."
+        },
+        {
+          "san": "Ng5",
+          "explanation": "Double attack on f7 with knight and bishop; it breaks the 'don't move a piece twice' rule for a concrete reason."
+        },
+        {
+          "san": "d5",
+          "explanation": "The main defence: Black blocks the bishop's diagonal toward f7."
+        },
+        {
+          "san": "exd5",
+          "explanation": "White wins the d5-pawn and keeps the diagonal half-open."
+        },
+        {
+          "san": "Na5",
+          "explanation": "Avoids the dangerous 5...Nxd5 (Fried Liver) and hits the c4-bishop, gambiting a pawn for tempo."
+        },
+        {
+          "san": "Bb5+",
+          "explanation": "The bishop moves away with check, keeping the extra pawn."
+        },
+        {
+          "san": "c6",
+          "explanation": "Blocks the check and attacks both the bishop and the d5-pawn."
+        },
+        {
+          "san": "dxc6",
+          "explanation": "White grabs a second pawn; Black will get strong piece activity in return."
+        },
         { "san": "bxc6", "explanation": "Recaptures toward the centre and opens the b-file." },
         { "san": "Be2", "explanation": "The safest retreat, covering the e-file and the king." },
         { "san": "h6", "explanation": "Kicks the g5-knight, which has few good squares." },
         { "san": "Nf3", "explanation": "The knight returns to the main defensive square." },
-        { "san": "e4", "explanation": "Gains space and harasses the f3-knight again: Black's compensation is time and space." },
-        { "san": "Ne5", "explanation": "The knight jumps to a central outpost where it is hard to dislodge." }
+        {
+          "san": "e4",
+          "explanation": "Gains space and harasses the f3-knight again: Black's compensation is time and space."
+        },
+        {
+          "san": "Ne5",
+          "explanation": "The knight jumps to a central outpost where it is hard to dislodge."
+        }
       ]
     }
   ]

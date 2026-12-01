@@ -1,0 +1,30 @@
+// TSConfig for the browser app (src/). Based on the create-vue template,
+// with extra strictness options enabled.
+{
+  "extends": "@vue/tsconfig/tsconfig.dom.json",
+  "include": ["env.d.ts", "src/**/*", "src/**/*.vue"],
+  "compilerOptions": {
+    // Array#toSorted and other ES2023 APIs (supported by all current browsers).
+    "lib": ["ES2023", "DOM", "DOM.Iterable"],
+
+    // Extra safety beyond "strict".
+    "noUncheckedIndexedAccess": true,
+    "exactOptionalPropertyTypes": true,
+    "noImplicitOverride": true,
+    "noImplicitReturns": true,
+    "noFallthroughCasesInSwitch": true,
+    "noPropertyAccessFromIndexSignature": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    // src/lib is also run directly by Node (validator, tests), which only strips erasable syntax.
+    "erasableSyntaxOnly": true,
+
+    // Path mapping for cleaner imports.
+    "paths": {
+      "@/*": ["./src/*"]
+    },
+
+    // `vue-tsc --build` produces a .tsbuildinfo file for incremental type-checking.
+    "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.app.tsbuildinfo"
+  }
+}

@@ -7,9 +7,15 @@
   "description": "Black prepares ...d5 with 1...e6, building a solid pawn chain. The price is a sometimes passive light-squared bishop.",
   "tags": ["e4", "semi-open", "solid"],
   "sources": [
-    { "title": "Wikipedia – French Defence", "url": "https://en.wikipedia.org/wiki/French_Defence" },
+    {
+      "title": "Wikipedia – French Defence",
+      "url": "https://en.wikipedia.org/wiki/French_Defence"
+    },
     { "title": "Lichess – French Defense", "url": "https://lichess.org/opening/French_Defense" },
-    { "title": "Wikibooks – Chess Opening Theory: 1...e6", "url": "https://en.wikibooks.org/wiki/Chess_Opening_Theory/1._e4/1...e6" }
+    {
+      "title": "Wikibooks – Chess Opening Theory: 1...e6",
+      "url": "https://en.wikibooks.org/wiki/Chess_Opening_Theory/1._e4/1...e6"
+    }
   ],
   "variations": [
     {
@@ -22,8 +28,14 @@
         { "san": "e6", "explanation": "The French: prepares ...d5 with pawn support." },
         { "san": "d4", "explanation": "Builds the ideal centre." },
         { "san": "d5", "explanation": "Challenges e4 immediately." },
-        { "san": "e5", "explanation": "Advance Variation: gains space and cramps Black's kingside." },
-        { "san": "c5", "explanation": "The thematic counter: attacks the base of White's pawn chain." },
+        {
+          "san": "e5",
+          "explanation": "Advance Variation: gains space and cramps Black's kingside."
+        },
+        {
+          "san": "c5",
+          "explanation": "The thematic counter: attacks the base of White's pawn chain."
+        },
         { "san": "c3", "explanation": "Supports d4 with a pawn." },
         { "san": "Nc6", "explanation": "Adds pressure on d4." },
         { "san": "Nf3", "explanation": "Defends d4 a third time." },
@@ -49,10 +61,22 @@
         { "san": "e5", "explanation": "Gains space and removes the pawn from attack." },
         { "san": "c5", "explanation": "Strikes at d4, the base of the chain." },
         { "san": "a3", "explanation": "Forces Black to decide about the bishop." },
-        { "san": "Bxc3+", "explanation": "Black gives up the bishop pair to double White's pawns." },
-        { "san": "bxc3", "explanation": "White's c-pawns are doubled, but the b-file opens and the dark squares belong to White." },
-        { "san": "Ne7", "explanation": "Develops without blocking the f-pawn and keeps an eye on f5 and c6." },
-        { "san": "Qg4", "explanation": "Attacks g7, the weak point after Black lost the dark-squared bishop." },
+        {
+          "san": "Bxc3+",
+          "explanation": "Black gives up the bishop pair to double White's pawns."
+        },
+        {
+          "san": "bxc3",
+          "explanation": "White's c-pawns are doubled, but the b-file opens and the dark squares belong to White."
+        },
+        {
+          "san": "Ne7",
+          "explanation": "Develops without blocking the f-pawn and keeps an eye on f5 and c6."
+        },
+        {
+          "san": "Qg4",
+          "explanation": "Attacks g7, the weak point after Black lost the dark-squared bishop."
+        },
         { "san": "O-O", "explanation": "Black castles to defend g7 with the king." },
         { "san": "Bd3", "explanation": "Develops and aims at h7 for a kingside attack." },
         { "san": "Nbc6", "explanation": "Develops and increases the pressure on d4." }

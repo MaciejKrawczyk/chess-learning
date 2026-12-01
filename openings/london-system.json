@@ -8,8 +8,14 @@
   "tags": ["d4", "system", "beginner-friendly"],
   "sources": [
     { "title": "Wikipedia – London System", "url": "https://en.wikipedia.org/wiki/London_System" },
-    { "title": "Lichess – London System", "url": "https://lichess.org/opening/Queens_Pawn_Game_London_System" },
-    { "title": "Wikibooks – Chess Opening Theory: 2.Bf4", "url": "https://en.wikibooks.org/wiki/Chess_Opening_Theory/1._d4/1...d5/2._Bf4" }
+    {
+      "title": "Lichess – London System",
+      "url": "https://lichess.org/opening/Queens_Pawn_Game_London_System"
+    },
+    {
+      "title": "Wikibooks – Chess Opening Theory: 2.Bf4",
+      "url": "https://en.wikibooks.org/wiki/Chess_Opening_Theory/1._d4/1...d5/2._Bf4"
+    }
   ],
   "variations": [
     {
@@ -20,7 +26,10 @@
       "moves": [
         { "san": "d4", "explanation": "Occupies the centre." },
         { "san": "d5", "explanation": "Claims central space." },
-        { "san": "Bf4", "explanation": "The London bishop: develops outside the pawn chain before e3." },
+        {
+          "san": "Bf4",
+          "explanation": "The London bishop: develops outside the pawn chain before e3."
+        },
         { "san": "Nf6", "explanation": "Develops and controls e4." },
         { "san": "e3", "explanation": "Supports d4 and opens the f1-bishop." },
         { "san": "e6", "explanation": "Opens Black's dark-squared bishop." },
@@ -30,7 +39,10 @@
         { "san": "Nc6", "explanation": "Adds pressure on d4." },
         { "san": "Nbd2", "explanation": "Supports e4 and keeps c3 for the pawn." },
         { "san": "Bd6", "explanation": "Challenges the strong f4-bishop." },
-        { "san": "Bg3", "explanation": "Keeps the bishop; if Black takes, the h-file opens for White's rook." },
+        {
+          "san": "Bg3",
+          "explanation": "Keeps the bishop; if Black takes, the h-file opens for White's rook."
+        },
         { "san": "O-O", "explanation": "King safety." },
         { "san": "Bd3", "explanation": "Aims at h7; White plans Ne5, Qf3 or O-O." }
       ]
@@ -51,7 +63,10 @@
         { "san": "O-O", "explanation": "Black castles." },
         { "san": "Be2", "explanation": "Modest, solid development that prepares castling." },
         { "san": "d6", "explanation": "Prepares ...e5 or ...c5." },
-        { "san": "h3", "explanation": "Gives the f4-bishop a retreat on h2 and stops ...Nh5 or ...Bg4." },
+        {
+          "san": "h3",
+          "explanation": "Gives the f4-bishop a retreat on h2 and stops ...Nh5 or ...Bg4."
+        },
         { "san": "c5", "explanation": "Counter-attacks d4." },
         { "san": "c3", "explanation": "Keeps the solid pyramid." }
       ]

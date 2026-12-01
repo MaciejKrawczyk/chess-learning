@@ -1,0 +1,53 @@
+@import 'tailwindcss';
+@import '@nuxt/ui';
+
+/* The JSON opening files are not scanned for Tailwind classes. */
+@source not '../../openings';
+
+@theme static {
+  /* "chess" palette, built around chess.com's green (#81b64c). Used as Nuxt UI's primary colour. */
+  --color-chess-50: #f4f9ee;
+  --color-chess-100: #e6f2d9;
+  --color-chess-200: #cfe6b5;
+  --color-chess-300: #b0d688;
+  --color-chess-400: #96c564;
+  --color-chess-500: #81b64c;
+  --color-chess-600: #659437;
+  --color-chess-700: #4e722d;
+  --color-chess-800: #405c28;
+  --color-chess-900: #374e25;
+  --color-chess-950: #1b2a10;
+
+  /* Board colours. */
+  --color-board-light: #ebecd0;
+  --color-board-dark: #739552;
+}
+
+/* Warm dark backgrounds, like chess.com. */
+.dark {
+  --ui-bg: #302e2b;
+  --ui-bg-muted: #262522;
+  --ui-bg-elevated: #262522;
+  --ui-bg-accented: #3c3a37;
+  --ui-border: #ffffff1a;
+  --ui-border-muted: #ffffff12;
+}
+
+/*
+ * Piece set. Override these variables to use any other piece images
+ * (same variable names chess.com uses in its board markup).
+ */
+:root {
+  --theme-piece-set-wp: url('./pieces/cburnett/wP.svg');
+  --theme-piece-set-wn: url('./pieces/cburnett/wN.svg');
+  --theme-piece-set-wb: url('./pieces/cburnett/wB.svg');
+  --theme-piece-set-wr: url('./pieces/cburnett/wR.svg');
+  --theme-piece-set-wq: url('./pieces/cburnett/wQ.svg');
+  --theme-piece-set-wk: url('./pieces/cburnett/wK.svg');
+  --theme-piece-set-bp: url('./pieces/cburnett/bP.svg');
+  --theme-piece-set-bn: url('./pieces/cburnett/bN.svg');
+  --theme-piece-set-bb: url('./pieces/cburnett/bB.svg');
+  --theme-piece-set-br: url('./pieces/cburnett/bR.svg');
+  --theme-piece-set-bq: url('./pieces/cburnett/bQ.svg');
+  --theme-piece-set-bk: url('./pieces/cburnett/bK.svg');
+}

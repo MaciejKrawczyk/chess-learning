@@ -7,9 +7,15 @@
   "description": "White offers the c-pawn to deflect Black's d5-pawn and gain central control. Black can decline, accept, or play the Slav.",
   "tags": ["d4", "closed game", "classical"],
   "sources": [
-    { "title": "Wikipedia – Queen's Gambit", "url": "https://en.wikipedia.org/wiki/Queen%27s_Gambit" },
+    {
+      "title": "Wikipedia – Queen's Gambit",
+      "url": "https://en.wikipedia.org/wiki/Queen%27s_Gambit"
+    },
     { "title": "Lichess – Queen's Gambit", "url": "https://lichess.org/opening/Queens_Gambit" },
-    { "title": "Wikibooks – Chess Opening Theory: 2.c4", "url": "https://en.wikibooks.org/wiki/Chess_Opening_Theory/1._d4/1...d5/2._c4" }
+    {
+      "title": "Wikibooks – Chess Opening Theory: 2.c4",
+      "url": "https://en.wikibooks.org/wiki/Chess_Opening_Theory/1._d4/1...d5/2._c4"
+    }
   ],
   "variations": [
     {
@@ -18,7 +24,10 @@
       "eco": "D63",
       "description": "Black holds d5 solidly with ...e6. Capablanca's freeing manoeuvre ...dxc4 and ...Nd5 eases Black's game.",
       "moves": [
-        { "san": "d4", "explanation": "Occupies the centre; the d-pawn is already protected by the queen." },
+        {
+          "san": "d4",
+          "explanation": "Occupies the centre; the d-pawn is already protected by the queen."
+        },
         { "san": "d5", "explanation": "Stops e4 and claims central space." },
         { "san": "c4", "explanation": "The Queen's Gambit: attacks d5 from the side." },
         { "san": "e6", "explanation": "Declines the gambit and supports d5 with a pawn." },
@@ -30,12 +39,21 @@
         { "san": "O-O", "explanation": "King safety." },
         { "san": "Nf3", "explanation": "Develops toward the centre." },
         { "san": "Nbd7", "explanation": "Supports ...c5 or ...e5 and keeps f6 protected." },
-        { "san": "Rc1", "explanation": "The rook takes the c-file, where it will be useful after exchanges." },
+        {
+          "san": "Rc1",
+          "explanation": "The rook takes the c-file, where it will be useful after exchanges."
+        },
         { "san": "c6", "explanation": "Strengthens d5 and prepares ...dxc4 and ...Nd5." },
         { "san": "Bd3", "explanation": "Natural development, aiming at h7." },
-        { "san": "dxc4", "explanation": "Black waits until White's bishop has moved, winning a tempo." },
+        {
+          "san": "dxc4",
+          "explanation": "Black waits until White's bishop has moved, winning a tempo."
+        },
         { "san": "Bxc4", "explanation": "The bishop recaptures on a strong diagonal." },
-        { "san": "Nd5", "explanation": "Capablanca's freeing manoeuvre: Black trades pieces to relieve the cramp." }
+        {
+          "san": "Nd5",
+          "explanation": "Capablanca's freeing manoeuvre: Black trades pieces to relieve the cramp."
+        }
       ]
     },
     {
@@ -47,7 +65,10 @@
         { "san": "d4", "explanation": "Occupies the centre." },
         { "san": "d5", "explanation": "Claims central space." },
         { "san": "c4", "explanation": "Offers the c-pawn." },
-        { "san": "dxc4", "explanation": "Accepts the gambit; Black does not try to keep the pawn long-term." },
+        {
+          "san": "dxc4",
+          "explanation": "Accepts the gambit; Black does not try to keep the pawn long-term."
+        },
         { "san": "Nf3", "explanation": "Stops ...e5 and develops." },
         { "san": "Nf6", "explanation": "Develops and controls e4." },
         { "san": "e3", "explanation": "Opens the bishop to recapture on c4." },
@@ -56,7 +77,10 @@
         { "san": "c5", "explanation": "The key counter-strike against White's d4-pawn." },
         { "san": "O-O", "explanation": "White castles before opening the centre further." },
         { "san": "a6", "explanation": "Prepares ...b5 to gain queenside space with tempo." },
-        { "san": "dxc5", "explanation": "White simplifies into a slightly better endgame structure." },
+        {
+          "san": "dxc5",
+          "explanation": "White simplifies into a slightly better endgame structure."
+        },
         { "san": "Qxd1", "explanation": "Black trades queens." },
         { "san": "Rxd1", "explanation": "The rook takes the open d-file." },
         { "san": "Bxc5", "explanation": "Black regains the pawn with equal material." }
@@ -77,7 +101,10 @@
         { "san": "Nc3", "explanation": "Adds pressure on d5." },
         { "san": "dxc4", "explanation": "Takes the pawn, which ...b5 can threaten to keep." },
         { "san": "a4", "explanation": "Stops ...b5, so White will regain the pawn." },
-        { "san": "Bf5", "explanation": "The main point of the Slav: the bishop develops actively." },
+        {
+          "san": "Bf5",
+          "explanation": "The main point of the Slav: the bishop develops actively."
+        },
         { "san": "e3", "explanation": "Prepares Bxc4." },
         { "san": "e6", "explanation": "Opens the f8-bishop." },
         { "san": "Bxc4", "explanation": "White regains the pawn." },

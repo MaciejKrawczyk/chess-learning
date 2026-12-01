@@ -11,8 +11,7 @@
 
 ## Checklist
 
-- [ ] `npm test` passes
-- [ ] `openings/index.json` is regenerated (`npm run validate`) if openings changed
+- [ ] `npm run check` passes (format, lint, type check, opening validation, tests)
 - [ ] New lines were checked against at least two trusted sources, listed in `sources`
 - [ ] Explanations are written in my own words (nothing copied from copyrighted material)
 - [ ] Tested in the browser (desktop and narrow/phone width) for UI changes

@@ -1,103 +1,13 @@
 <!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Opening Trainer</title>
-  <link rel="icon" href="assets/pieces/cburnett/wN.svg">
-  <link rel="stylesheet" href="css/style.css">
-</head>
-<body>
-  <header class="topbar">
-    <div class="brand"><img src="assets/pieces/cburnett/wN.svg" alt=""> Opening Trainer</div>
-    <span id="opening-count" class="muted"></span>
-  </header>
-
-  <main class="layout">
-    <section class="board-col">
-      <div class="line-header">
-        <div>
-          <h1 id="line-title">Loading openings…</h1>
-          <div id="line-subtitle" class="muted"></div>
-        </div>
-        <span id="side-badge" class="badge"></span>
-      </div>
-      <div id="board"></div>
-      <div class="board-footer">
-        <span id="turn-indicator" class="turn-indicator"></span>
-        <div class="progress"><div id="progress-bar"></div></div>
-        <span id="progress-text" class="muted"></span>
-      </div>
-      <div class="controls">
-        <button id="btn-hint" title="Hint (H)">💡 Hint</button>
-        <button id="btn-undo" title="Take back (←)">↶ Undo</button>
-        <button id="btn-restart">⟲ Restart</button>
-        <button id="btn-flip" title="Flip board (F)">⇅ Flip</button>
-      </div>
-    </section>
-
-    <aside class="panel">
-      <div class="card setup">
-        <label>Opening <select id="opening-select"></select></label>
-        <label>Variation <select id="variation-select"></select></label>
-        <div class="row">
-          <label>Side
-            <select id="side-select">
-              <option value="__random__">🎲 Random</option>
-              <option value="auto">Opening's side</option>
-              <option value="white">White</option>
-              <option value="black">Black</option>
-            </select>
-          </label>
-          <label>Mode
-            <select id="mode-select">
-              <option value="practice">Practice (from memory)</option>
-              <option value="learn">Learn (show next move)</option>
-            </select>
-          </label>
-        </div>
-        <label class="check"><input type="checkbox" id="auto-opponent"> Auto-play the opponent's moves</label>
-        <div class="row buttons">
-          <button id="btn-start" class="primary">Start</button>
-          <button id="btn-random" class="primary">🎲 Random line</button>
-        </div>
-        <label class="folder-btn">📂 Load a folder of opening JSON files
-          <input type="file" id="folder-input" webkitdirectory directory multiple accept=".json,application/json">
-        </label>
-      </div>
-
-      <div id="load-errors" class="card errors" hidden></div>
-
-      <div class="card">
-        <div id="feedback" class="feedback"></div>
-        <div id="finish-actions" class="row buttons" hidden>
-          <button id="btn-retry">Retry line</button>
-          <button id="btn-next" class="primary">Next random line →</button>
-        </div>
-        <div id="next-preview" class="next-preview" hidden></div>
-        <div id="explanation" class="explanation"></div>
-        <div class="stats"><span id="mistakes"></span></div>
-      </div>
-
-      <div class="card">
-        <div class="label">Moves</div>
-        <div id="move-list" class="move-list"></div>
-      </div>
-
-      <div class="card">
-        <p id="line-description" class="description"></p>
-        <div id="sources-wrap" hidden>
-          <div class="label">Sources</div>
-          <ul id="sources" class="sources"></ul>
-        </div>
-      </div>
-    </aside>
-  </main>
-
-  <footer class="footer muted">
-    Pieces: “cburnett” set by Colin M.L. Burnett (GPLv2+). Rules: <a href="https://github.com/jhlywa/chess.js">chess.js</a> (BSD-2).
-  </footer>
-
-  <script type="module" src="js/app.js"></script>
-</body>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Opening Trainer</title>
+  </head>
+  <body>
+    <div id="app" class="isolate"></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
 </html>

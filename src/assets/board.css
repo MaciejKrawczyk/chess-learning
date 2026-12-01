@@ -1,0 +1,180 @@
+/* Chess board (chess.com "green" look). Every rule is scoped under .board. */
+
+.board {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1;
+  user-select: none;
+  touch-action: none;
+  border-radius: 3px;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+/* Everything below only applies inside a board. */
+.board {
+  & > * {
+    position: absolute;
+    inset: 0;
+  }
+  .squares {
+    display: grid;
+    grid-template-columns: repeat(8, 1fr);
+    grid-template-rows: repeat(8, 1fr);
+  }
+  .square {
+    position: relative;
+  }
+  .square.light {
+    background: var(--color-board-light);
+  }
+  .square.dark {
+    background: var(--color-board-dark);
+  }
+  .square.drag-over {
+    box-shadow: inset 0 0 0 4px rgb(255 255 255 / 65%);
+  }
+  .coord {
+    position: absolute;
+    font-weight: 700;
+    font-size: clamp(9px, 1.6vw, 14px);
+    pointer-events: none;
+  }
+  .coord.rank {
+    top: 2px;
+    left: 4px;
+  }
+  .coord.file {
+    bottom: 1px;
+    right: 4px;
+  }
+  .square.light .coord {
+    color: var(--color-board-dark);
+  }
+  .square.dark .coord {
+    color: var(--color-board-light);
+  }
+
+  .highlights,
+  .move-hints,
+  .pieces,
+  .arrows {
+    pointer-events: none;
+  }
+  .hl,
+  .dot,
+  .piece {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 12.5%;
+    height: 12.5%;
+  }
+  .hl.last,
+  .hl.selected {
+    background: rgb(255 255 51 / 50%);
+  }
+  .hl.hint {
+    background: rgb(100 170 255 / 55%);
+  }
+  .hl.wrong {
+    background: rgb(250 65 45 / 75%);
+    animation: board-fade 0.9s forwards;
+  }
+  .hl.check {
+    background: radial-gradient(
+      circle,
+      rgb(255 0 0 / 90%) 0%,
+      rgb(231 0 0 / 60%) 30%,
+      rgb(169 0 0 / 0%) 70%
+    );
+  }
+
+  .dot::after {
+    content: '';
+    position: absolute;
+    inset: 35%;
+    border-radius: 50%;
+    background: rgb(0 0 0 / 14%);
+  }
+  .dot.capture::after {
+    inset: 4%;
+    background: none;
+    border: clamp(4px, 0.7vw, 7px) solid rgb(0 0 0 / 14%);
+  }
+
+  .piece {
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+    transition: transform 0.18s ease;
+    will-change: transform;
+  }
+  .piece.no-anim,
+  .piece.dragging {
+    transition: none;
+  }
+  .piece.dragging {
+    z-index: 10;
+    cursor: grabbing;
+  }
+  .piece.wP {
+    background-image: var(--theme-piece-set-wp);
+  }
+  .piece.wN {
+    background-image: var(--theme-piece-set-wn);
+  }
+  .piece.wB {
+    background-image: var(--theme-piece-set-wb);
+  }
+  .piece.wR {
+    background-image: var(--theme-piece-set-wr);
+  }
+  .piece.wQ {
+    background-image: var(--theme-piece-set-wq);
+  }
+  .piece.wK {
+    background-image: var(--theme-piece-set-wk);
+  }
+  .piece.bP {
+    background-image: var(--theme-piece-set-bp);
+  }
+  .piece.bN {
+    background-image: var(--theme-piece-set-bn);
+  }
+  .piece.bB {
+    background-image: var(--theme-piece-set-bb);
+  }
+  .piece.bR {
+    background-image: var(--theme-piece-set-br);
+  }
+  .piece.bQ {
+    background-image: var(--theme-piece-set-bq);
+  }
+  .piece.bK {
+    background-image: var(--theme-piece-set-bk);
+  }
+
+  .arrows {
+    width: 100%;
+    height: 100%;
+    z-index: 5;
+  }
+  .arrow {
+    opacity: 0.8;
+  }
+  .arrow.hint {
+    fill: #ffaa00;
+  }
+  .arrow.learn {
+    fill: #3f9be0;
+  }
+}
+
+@keyframes board-fade {
+  60% {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}

@@ -15,9 +15,9 @@ Include what you found, how to reproduce it, and its impact. You should get a re
 
 ## Scope
 
-This is a static, client-side app with a small development server (`server.js`). Relevant issues include:
+This is a static, client-side app: the production build in `dist/` is plain HTML, CSS and JavaScript with no server. Relevant issues include:
 
-- script injection through opening JSON files (names, explanations, source links);
-- path traversal or file disclosure through `server.js`.
+- script injection through opening JSON files (names, explanations, source links). The app renders all text with Vue's escaping, never uses `v-html`, and only renders `http(s)` source links;
+- vulnerabilities in dependencies.
 
-`server.js` is a development server. Don't expose it to the public internet; for public hosting, serve the files from a static host.
+`npm run dev` and `npm run preview` start local development servers. Don't expose them to the public internet; for public hosting, serve `dist/` from a static host.

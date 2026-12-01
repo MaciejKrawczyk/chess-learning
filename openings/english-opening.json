@@ -7,9 +7,15 @@
   "description": "White controls d5 with the c-pawn and usually fianchettoes the king's bishop. A flexible, positional opening.",
   "tags": ["c4", "flank", "positional"],
   "sources": [
-    { "title": "Wikipedia – English Opening", "url": "https://en.wikipedia.org/wiki/English_Opening" },
+    {
+      "title": "Wikipedia – English Opening",
+      "url": "https://en.wikipedia.org/wiki/English_Opening"
+    },
     { "title": "Lichess – English Opening", "url": "https://lichess.org/opening/English_Opening" },
-    { "title": "Wikibooks – Chess Opening Theory: 1.c4", "url": "https://en.wikibooks.org/wiki/Chess_Opening_Theory/1._c4" }
+    {
+      "title": "Wikibooks – Chess Opening Theory: 1.c4",
+      "url": "https://en.wikibooks.org/wiki/Chess_Opening_Theory/1._c4"
+    }
   ],
   "variations": [
     {
@@ -54,7 +60,10 @@
         { "san": "O-O", "explanation": "King safety." },
         { "san": "d4", "explanation": "White uses the extra tempo to open the centre first." },
         { "san": "cxd4", "explanation": "Black trades." },
-        { "san": "Nxd4", "explanation": "A centralised knight; the g2-bishop now pressures c6 and b7." }
+        {
+          "san": "Nxd4",
+          "explanation": "A centralised knight; the g2-bishop now pressures c6 and b7."
+        }
       ]
     }
   ]

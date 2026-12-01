@@ -7,9 +7,18 @@
   "description": "Black lets White build a big centre, then attacks it with ...e5 or ...c5. Often leads to opposite-wing attacks.",
   "tags": ["d4", "hypermodern", "sharp"],
   "sources": [
-    { "title": "Wikipedia – King's Indian Defence", "url": "https://en.wikipedia.org/wiki/King%27s_Indian_Defence" },
-    { "title": "Lichess – King's Indian Defense", "url": "https://lichess.org/opening/Kings_Indian_Defense" },
-    { "title": "Wikibooks – Chess Opening Theory: 2...g6", "url": "https://en.wikibooks.org/wiki/Chess_Opening_Theory/1._d4/1...Nf6/2._c4/2...g6" }
+    {
+      "title": "Wikipedia – King's Indian Defence",
+      "url": "https://en.wikipedia.org/wiki/King%27s_Indian_Defence"
+    },
+    {
+      "title": "Lichess – King's Indian Defense",
+      "url": "https://lichess.org/opening/Kings_Indian_Defense"
+    },
+    {
+      "title": "Wikibooks – Chess Opening Theory: 2...g6",
+      "url": "https://en.wikibooks.org/wiki/Chess_Opening_Theory/1._d4/1...Nf6/2._c4/2...g6"
+    }
   ],
   "variations": [
     {
@@ -34,7 +43,10 @@
         { "san": "Nc6", "explanation": "Increases pressure on d4." },
         { "san": "d5", "explanation": "Closes the centre and kicks the knight." },
         { "san": "Ne7", "explanation": "The knight heads toward the kingside to support ...f5." },
-        { "san": "Ne1", "explanation": "Reroutes the knight to d3, supporting c5, and unblocks the f-pawn." },
+        {
+          "san": "Ne1",
+          "explanation": "Reroutes the knight to d3, supporting c5, and unblocks the f-pawn."
+        },
         { "san": "Nd7", "explanation": "Clears the f-pawn for ...f5." },
         { "san": "Nd3", "explanation": "Supports the c4-c5 queenside break." },
         { "san": "f5", "explanation": "Black's kingside attack begins." }
@@ -54,7 +66,10 @@
         { "san": "Bg7", "explanation": "Long-diagonal bishop." },
         { "san": "e4", "explanation": "Builds a big centre." },
         { "san": "d6", "explanation": "Prepares ...e5." },
-        { "san": "f3", "explanation": "Sämisch: supports e4 and prepares Be3 and Qd2 without fearing ...Ng4." },
+        {
+          "san": "f3",
+          "explanation": "Sämisch: supports e4 and prepares Be3 and Qd2 without fearing ...Ng4."
+        },
         { "san": "O-O", "explanation": "Black castles." },
         { "san": "Be3", "explanation": "Develops and supports d4." },
         { "san": "e5", "explanation": "Challenges the centre." },

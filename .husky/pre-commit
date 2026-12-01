@@ -1,0 +1,7 @@
+# Runs before every commit. Fix problems, or the commit is blocked.
+# 1. Staged files: Prettier formatting, strict ESLint (zero warnings), opening validation.
+npx lint-staged
+# 2. Whole project: type check (type errors can come from files you did not change).
+npm run type-check
+# 3. Unit tests (fast, no browser).
+npm run test:unit

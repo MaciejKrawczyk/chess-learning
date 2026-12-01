@@ -4,7 +4,13 @@ Thumbs.db
 *.log
 .env
 .env.*
-.vscode/
+.vscode/*
+!.vscode/extensions.json
 .idea/
 test-results/
 playwright-report/
+dist/
+*.tsbuildinfo
+auto-imports.d.ts
+components.d.ts
+.eslintcache

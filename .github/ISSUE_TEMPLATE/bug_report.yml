@@ -13,7 +13,7 @@ body:
     id: line
     attributes:
       label: Opening and variation
-      description: For example "Italian Game – Giuoco Piano: Main Line", playing as White.
+      description: 'For example "Italian Game – Giuoco Piano: Main Line", playing as White.'
   - type: textarea
     id: steps
     attributes:
