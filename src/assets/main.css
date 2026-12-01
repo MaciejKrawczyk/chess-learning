@@ -51,3 +51,9 @@
   --theme-piece-set-bq: url('./pieces/cburnett/bQ.svg');
   --theme-piece-set-bk: url('./pieces/cburnett/bK.svg');
 }
+
+/* Phones: no zoom on a fast double tap (rapid taps on the move buttons). Pinch zoom still works. */
+html,
+body {
+  touch-action: manipulation;
+}
