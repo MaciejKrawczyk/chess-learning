@@ -1,0 +1,90 @@
+{
+  "$schema": "./schema.json",
+  "id": "ruy-lopez",
+  "name": "Ruy Lopez (Spanish Opening)",
+  "eco": "C60",
+  "side": "white",
+  "description": "White pins down the defender of e5 with Bb5 and plays for long-term central pressure. One of the most deeply analysed openings in chess.",
+  "tags": ["e4", "open game", "classical"],
+  "sources": [
+    { "title": "Wikipedia – Ruy Lopez", "url": "https://en.wikipedia.org/wiki/Ruy_Lopez" },
+    { "title": "Lichess – Ruy Lopez", "url": "https://lichess.org/opening/Ruy_Lopez" },
+    { "title": "Wikibooks – Chess Opening Theory: 3.Bb5", "url": "https://en.wikibooks.org/wiki/Chess_Opening_Theory/1._e4/1...e5/2._Nf3/2...Nc6/3._Bb5" }
+  ],
+  "variations": [
+    {
+      "id": "closed",
+      "name": "Closed Ruy Lopez (9.h3)",
+      "eco": "C92",
+      "description": "The main battleground: both sides castle and build slowly; White prepares d4 while Black keeps a solid, flexible structure.",
+      "moves": [
+        { "san": "e4", "explanation": "Occupies the centre." },
+        { "san": "e5", "explanation": "Symmetrical central claim." },
+        { "san": "Nf3", "explanation": "Develops and attacks e5." },
+        { "san": "Nc6", "explanation": "Defends e5." },
+        { "san": "Bb5", "explanation": "The Spanish bishop attacks the knight that defends e5, creating long-term pressure." },
+        { "san": "a6", "explanation": "Morphy Defence: asks the bishop what it intends; Bxc6 does not yet win a pawn." },
+        { "san": "Ba4", "explanation": "Keeps the pin-like pressure on c6 rather than exchanging." },
+        { "san": "Nf6", "explanation": "Develops and attacks e4." },
+        { "san": "O-O", "explanation": "White castles, since ...Nxe4 can be met by Re1 or d4." },
+        { "san": "Be7", "explanation": "Closed Defence: solid development, preparing to castle." },
+        { "san": "Re1", "explanation": "Protects e4 so that Bxc6 followed by Nxe5 becomes a real threat." },
+        { "san": "b5", "explanation": "Chases the bishop away to remove the pressure on c6." },
+        { "san": "Bb3", "explanation": "The bishop finds its ideal diagonal toward f7." },
+        { "san": "d6", "explanation": "Solidly supports e5 and opens the c8-bishop." },
+        { "san": "c3", "explanation": "Prepares d4 and gives the b3-bishop a retreat on c2." },
+        { "san": "O-O", "explanation": "Black completes king safety." },
+        { "san": "h3", "explanation": "Prevents ...Bg4, which would pin the f3-knight and pressure d4." }
+      ]
+    },
+    {
+      "id": "berlin",
+      "name": "Berlin Defence: Berlin Endgame",
+      "eco": "C67",
+      "description": "Famous from Kramnik vs Kasparov 2000. Black accepts an early queen trade and the loss of castling rights for a very solid position.",
+      "moves": [
+        { "san": "e4", "explanation": "Occupies the centre." },
+        { "san": "e5", "explanation": "Symmetrical central claim." },
+        { "san": "Nf3", "explanation": "Develops and attacks e5." },
+        { "san": "Nc6", "explanation": "Defends e5." },
+        { "san": "Bb5", "explanation": "Pressures the defender of e5." },
+        { "san": "Nf6", "explanation": "Berlin Defence: counter-attacks e4 immediately." },
+        { "san": "O-O", "explanation": "White castles and allows ...Nxe4, planning to regain the pawn." },
+        { "san": "Nxe4", "explanation": "Black takes the pawn; it will be returned under favourable terms." },
+        { "san": "d4", "explanation": "Opens the centre to exploit Black's uncastled king." },
+        { "san": "Nd6", "explanation": "The knight retreats while hitting the b5-bishop." },
+        { "san": "Bxc6", "explanation": "Removes the knight's support before winning back the pawn." },
+        { "san": "dxc6", "explanation": "Recapturing toward the centre opens the d-file and frees the c8-bishop." },
+        { "san": "dxe5", "explanation": "Attacks the d6-knight; White has regained the pawn." },
+        { "san": "Nf5", "explanation": "The best square for the knight, eyeing d4 and e7." },
+        { "san": "Qxd8+", "explanation": "White trades queens, entering the Berlin endgame." },
+        { "san": "Kxd8", "explanation": "Black loses castling rights, but without queens the king is safe and the bishop pair compensates." }
+      ]
+    },
+    {
+      "id": "exchange",
+      "name": "Exchange Variation",
+      "eco": "C69",
+      "description": "White gives up the bishop pair to damage Black's pawn structure and aims for a favourable endgame with a healthy kingside majority.",
+      "moves": [
+        { "san": "e4", "explanation": "Occupies the centre." },
+        { "san": "e5", "explanation": "Symmetrical central claim." },
+        { "san": "Nf3", "explanation": "Develops and attacks e5." },
+        { "san": "Nc6", "explanation": "Defends e5." },
+        { "san": "Bb5", "explanation": "Pressures the defender of e5." },
+        { "san": "a6", "explanation": "Asks the bishop to decide." },
+        { "san": "Bxc6", "explanation": "Exchange Variation: White doubles Black's c-pawns." },
+        { "san": "dxc6", "explanation": "Recapturing away from the centre keeps lines open for Black's bishops." },
+        { "san": "O-O", "explanation": "Now Nxe5 is a threat because the e4-pawn is safe after castling." },
+        { "san": "f6", "explanation": "Solidly defends e5 (the Gligoric Variation)." },
+        { "san": "d4", "explanation": "Opens the position to trade into a structure where White's 4 vs 3 kingside majority matters." },
+        { "san": "exd4", "explanation": "Black exchanges in the centre." },
+        { "san": "Nxd4", "explanation": "The knight recaptures to a strong central square." },
+        { "san": "c5", "explanation": "Kicks the knight and grabs space on the queenside." },
+        { "san": "Nb3", "explanation": "The knight retreats and offers a queen trade." },
+        { "san": "Qxd1", "explanation": "Black trades queens; the bishop pair is a good asset in the endgame." },
+        { "san": "Rxd1", "explanation": "White recaptures, controlling the open d-file." }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "$schema": "./schema.json",
+  "id": "caro-kann-defense",
+  "name": "Caro-Kann Defense",
+  "eco": "B10",
+  "side": "black",
+  "description": "Black supports ...d5 with the c-pawn, keeping the light-squared bishop free to develop outside the pawn chain. Very solid.",
+  "tags": ["e4", "semi-open", "solid"],
+  "sources": [
+    { "title": "Wikipedia – Caro–Kann Defence", "url": "https://en.wikipedia.org/wiki/Caro%E2%80%93Kann_Defence" },
+    { "title": "Lichess – Caro-Kann Defense", "url": "https://lichess.org/opening/Caro-Kann_Defense" },
+    { "title": "Wikibooks – Chess Opening Theory: 1...c6", "url": "https://en.wikibooks.org/wiki/Chess_Opening_Theory/1._e4/1...c6" }
+  ],
+  "variations": [
+    {
+      "id": "classical",
+      "name": "Classical Variation (4...Bf5)",
+      "eco": "B19",
+      "description": "Black develops the bishop to f5 and keeps a rock-solid structure. White gains space with h4-h5.",
+      "moves": [
+        { "san": "e4", "explanation": "Occupies the centre." },
+        { "san": "c6", "explanation": "The Caro-Kann: prepares ...d5 while keeping the c8-bishop free." },
+        { "san": "d4", "explanation": "Builds the ideal centre." },
+        { "san": "d5", "explanation": "Challenges e4 with pawn support." },
+        { "san": "Nc3", "explanation": "Defends e4 with a piece." },
+        { "san": "dxe4", "explanation": "Black gives up the centre to develop the bishop actively." },
+        { "san": "Nxe4", "explanation": "Recaptures with a centralised knight." },
+        { "san": "Bf5", "explanation": "Classical: develops the bishop outside the pawn chain with tempo." },
+        { "san": "Ng3", "explanation": "Attacks the bishop and keeps the knight active." },
+        { "san": "Bg6", "explanation": "Keeps the bishop on the b1–h7 diagonal." },
+        { "san": "h4", "explanation": "Threatens h5 to trap or chase the bishop and gain space." },
+        { "san": "h6", "explanation": "Gives the bishop a retreat square on h7." },
+        { "san": "Nf3", "explanation": "Develops and prepares Ne5." },
+        { "san": "Nd7", "explanation": "Controls e5 and prepares ...Ngf6." },
+        { "san": "h5", "explanation": "Gains kingside space and fixes the h6-pawn." },
+        { "san": "Bh7", "explanation": "The bishop retreats to safety." },
+        { "san": "Bd3", "explanation": "Offers to trade Black's good bishop." },
+        { "san": "Bxd3", "explanation": "Black trades so White's queen recaptures." },
+        { "san": "Qxd3", "explanation": "White leads in development and has a space advantage." }
+      ]
+    },
+    {
+      "id": "advance-short",
+      "name": "Advance Variation: Short System",
+      "eco": "B12",
+      "description": "White gains space with e5 and develops quietly; Black strikes at the centre with ...c5.",
+      "moves": [
+        { "san": "e4", "explanation": "Occupies the centre." },
+        { "san": "c6", "explanation": "Caro-Kann Defense." },
+        { "san": "d4", "explanation": "Builds the centre." },
+        { "san": "d5", "explanation": "Challenges e4." },
+        { "san": "e5", "explanation": "Advance Variation: gains space and closes the centre." },
+        { "san": "Bf5", "explanation": "Unlike in the French, the bishop develops before ...e6 locks it in." },
+        { "san": "Nf3", "explanation": "Develops and supports d4." },
+        { "san": "e6", "explanation": "Solid pawn chain; the f8-bishop is free." },
+        { "san": "Be2", "explanation": "Short System: simple development and quick castling." },
+        { "san": "c5", "explanation": "Black spends a second tempo on the c-pawn to attack d4." },
+        { "san": "Be3", "explanation": "Defends d4 and develops." },
+        { "san": "cxd4", "explanation": "Releases the tension." },
+        { "san": "Nxd4", "explanation": "The knight recaptures to a central square, also hitting f5." },
+        { "san": "Ne7", "explanation": "Develops and covers the f5-bishop." }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "$schema": "./schema.json",
+  "id": "english-opening",
+  "name": "English Opening",
+  "eco": "A10",
+  "side": "white",
+  "description": "White controls d5 with the c-pawn and usually fianchettoes the king's bishop. A flexible, positional opening.",
+  "tags": ["c4", "flank", "positional"],
+  "sources": [
+    { "title": "Wikipedia – English Opening", "url": "https://en.wikipedia.org/wiki/English_Opening" },
+    { "title": "Lichess – English Opening", "url": "https://lichess.org/opening/English_Opening" },
+    { "title": "Wikibooks – Chess Opening Theory: 1.c4", "url": "https://en.wikibooks.org/wiki/Chess_Opening_Theory/1._c4" }
+  ],
+  "variations": [
+    {
+      "id": "reversed-sicilian",
+      "name": "King's English: Reversed Sicilian",
+      "eco": "A29",
+      "description": "After 1...e5 White plays a Sicilian Dragon with an extra tempo.",
+      "moves": [
+        { "san": "c4", "explanation": "Controls d5 from the flank." },
+        { "san": "e5", "explanation": "Takes central space: a reversed Sicilian." },
+        { "san": "Nc3", "explanation": "Develops and controls d5." },
+        { "san": "Nf6", "explanation": "Develops and prepares ...d5." },
+        { "san": "g3", "explanation": "Prepares the fianchetto on the long diagonal." },
+        { "san": "d5", "explanation": "Black frees the position with a central break." },
+        { "san": "cxd5", "explanation": "Trades a flank pawn for a central one." },
+        { "san": "Nxd5", "explanation": "Recaptures with the knight." },
+        { "san": "Bg2", "explanation": "The bishop pressures the d5-knight and the queenside." },
+        { "san": "Nb6", "explanation": "Retreats from the bishop's diagonal." },
+        { "san": "Nf3", "explanation": "Develops and attacks e5." },
+        { "san": "Nc6", "explanation": "Defends e5." },
+        { "san": "O-O", "explanation": "King safety." },
+        { "san": "Be7", "explanation": "Solid development, preparing to castle." }
+      ]
+    },
+    {
+      "id": "symmetrical",
+      "name": "Symmetrical Variation",
+      "eco": "A38",
+      "description": "Black copies White's set-up. White tries to use the extra tempo to open the centre with d4.",
+      "moves": [
+        { "san": "c4", "explanation": "Controls d5." },
+        { "san": "c5", "explanation": "Symmetrical answer, controlling d4." },
+        { "san": "Nc3", "explanation": "Develops." },
+        { "san": "Nc6", "explanation": "Develops." },
+        { "san": "g3", "explanation": "Prepares the fianchetto." },
+        { "san": "g6", "explanation": "Mirrors White." },
+        { "san": "Bg2", "explanation": "The long-diagonal bishop." },
+        { "san": "Bg7", "explanation": "Mirror." },
+        { "san": "Nf3", "explanation": "Develops and prepares d4." },
+        { "san": "Nf6", "explanation": "Develops." },
+        { "san": "O-O", "explanation": "King safety." },
+        { "san": "O-O", "explanation": "King safety." },
+        { "san": "d4", "explanation": "White uses the extra tempo to open the centre first." },
+        { "san": "cxd4", "explanation": "Black trades." },
+        { "san": "Nxd4", "explanation": "A centralised knight; the g2-bishop now pressures c6 and b7." }
+      ]
+    }
+  ]
+}

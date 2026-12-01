@@ -1,0 +1,80 @@
+{
+  "$schema": "./schema.json",
+  "id": "scandinavian-defense",
+  "name": "Scandinavian Defense",
+  "eco": "B01",
+  "side": "black",
+  "description": "Black challenges e4 at once with 1...d5. The queen often recaptures early, accepting a lost tempo for a clear, simple position.",
+  "tags": ["e4", "semi-open", "beginner-friendly"],
+  "sources": [
+    { "title": "Wikipedia – Scandinavian Defense", "url": "https://en.wikipedia.org/wiki/Scandinavian_Defense" },
+    { "title": "Lichess – Scandinavian Defense", "url": "https://lichess.org/opening/Scandinavian_Defense" },
+    { "title": "Wikibooks – Chess Opening Theory: 1...d5", "url": "https://en.wikibooks.org/wiki/Chess_Opening_Theory/1._e4/1...d5" }
+  ],
+  "variations": [
+    {
+      "id": "main-qa5",
+      "name": "Main Line (3...Qa5)",
+      "eco": "B01",
+      "description": "The queen sits on a5, pinning the c3-knight along the diagonal toward e1 and staying safe from attacks.",
+      "moves": [
+        { "san": "e4", "explanation": "Occupies the centre." },
+        { "san": "d5", "explanation": "The Scandinavian: challenges e4 immediately." },
+        { "san": "exd5", "explanation": "White takes, gaining time when the queen recaptures." },
+        { "san": "Qxd5", "explanation": "Black recaptures at once; the queen is exposed but active." },
+        { "san": "Nc3", "explanation": "Develops with tempo by attacking the queen." },
+        { "san": "Qa5", "explanation": "Safe square that pins the c3-knight against the king along the a5–e1 diagonal." },
+        { "san": "d4", "explanation": "Takes the centre." },
+        { "san": "Nf6", "explanation": "Develops and controls e4." },
+        { "san": "Nf3", "explanation": "Natural development." },
+        { "san": "c6", "explanation": "Gives the queen a retreat on c7 and controls d5 and b5." },
+        { "san": "Bc4", "explanation": "Active development aimed at f7." },
+        { "san": "Bf5", "explanation": "Develops the bishop before playing ...e6." },
+        { "san": "Bd2", "explanation": "Unpins the knight, setting up Nd5 or Nb5 discovered attacks on the queen." },
+        { "san": "e6", "explanation": "Solid pawn structure, opening the f8-bishop." }
+      ]
+    },
+    {
+      "id": "modern-nf6",
+      "name": "Modern Variation (2...Nf6)",
+      "eco": "B01",
+      "description": "Black delays the recapture to avoid early queen exposure and recaptures with the knight.",
+      "moves": [
+        { "san": "e4", "explanation": "Occupies the centre." },
+        { "san": "d5", "explanation": "Challenges e4." },
+        { "san": "exd5", "explanation": "Captures." },
+        { "san": "Nf6", "explanation": "Develops first and recaptures on d5 with the knight next." },
+        { "san": "d4", "explanation": "Takes the centre while Black regains the pawn." },
+        { "san": "Nxd5", "explanation": "Recaptures with the knight." },
+        { "san": "Nf3", "explanation": "Natural development." },
+        { "san": "g6", "explanation": "Fianchetto: the bishop will press on d4." },
+        { "san": "Be2", "explanation": "Quiet development, preparing to castle." },
+        { "san": "Bg7", "explanation": "The bishop takes the long diagonal." },
+        { "san": "O-O", "explanation": "King safety." },
+        { "san": "O-O", "explanation": "Black castles too." }
+      ]
+    },
+    {
+      "id": "qd6",
+      "name": "3...Qd6 Variation",
+      "eco": "B01",
+      "description": "A modern favourite: the queen on d6 is flexible and Black can play ...a6, ...Nf6 and ...Bg4.",
+      "moves": [
+        { "san": "e4", "explanation": "Occupies the centre." },
+        { "san": "d5", "explanation": "Challenges e4." },
+        { "san": "exd5", "explanation": "Captures." },
+        { "san": "Qxd5", "explanation": "Immediate recapture." },
+        { "san": "Nc3", "explanation": "Develops with tempo on the queen." },
+        { "san": "Qd6", "explanation": "Central and flexible; it prepares ...a6 to stop Nb5." },
+        { "san": "d4", "explanation": "Occupies the centre." },
+        { "san": "Nf6", "explanation": "Develops." },
+        { "san": "Nf3", "explanation": "Develops." },
+        { "san": "a6", "explanation": "Stops Nb5 and Bb5 and prepares ...b5 later." },
+        { "san": "g3", "explanation": "Prepares a fianchetto, a popular modern set-up that keeps the king's bishop on the long diagonal." },
+        { "san": "Bg4", "explanation": "Pins the f3-knight, adding pressure on d4." },
+        { "san": "Bg2", "explanation": "The fianchettoed bishop defends the kingside." },
+        { "san": "Nc6", "explanation": "Piles up on d4." }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "$schema": "./schema.json",
+  "id": "kings-indian-defense",
+  "name": "King's Indian Defense",
+  "eco": "E60",
+  "side": "black",
+  "description": "Black lets White build a big centre, then attacks it with ...e5 or ...c5. Often leads to opposite-wing attacks.",
+  "tags": ["d4", "hypermodern", "sharp"],
+  "sources": [
+    { "title": "Wikipedia – King's Indian Defence", "url": "https://en.wikipedia.org/wiki/King%27s_Indian_Defence" },
+    { "title": "Lichess – King's Indian Defense", "url": "https://lichess.org/opening/Kings_Indian_Defense" },
+    { "title": "Wikibooks – Chess Opening Theory: 2...g6", "url": "https://en.wikibooks.org/wiki/Chess_Opening_Theory/1._d4/1...Nf6/2._c4/2...g6" }
+  ],
+  "variations": [
+    {
+      "id": "classical-mar-del-plata",
+      "name": "Classical: Mar del Plata",
+      "eco": "E99",
+      "description": "The centre closes after d5. White attacks on the queenside, Black storms the kingside with ...f5.",
+      "moves": [
+        { "san": "d4", "explanation": "Occupies the centre." },
+        { "san": "Nf6", "explanation": "Controls e4 and keeps options open." },
+        { "san": "c4", "explanation": "Gains space and controls d5." },
+        { "san": "g6", "explanation": "Prepares the kingside fianchetto." },
+        { "san": "Nc3", "explanation": "Develops and prepares e4." },
+        { "san": "Bg7", "explanation": "The King's Indian bishop on the long diagonal." },
+        { "san": "e4", "explanation": "White builds a broad pawn centre." },
+        { "san": "d6", "explanation": "Stops e5 and prepares ...e5 of its own." },
+        { "san": "Nf3", "explanation": "Classical development." },
+        { "san": "O-O", "explanation": "Black castles before hitting the centre." },
+        { "san": "Be2", "explanation": "Simple development, preparing to castle." },
+        { "san": "e5", "explanation": "The main counter-strike in the centre." },
+        { "san": "O-O", "explanation": "White castles; exd5 would release the tension too early." },
+        { "san": "Nc6", "explanation": "Increases pressure on d4." },
+        { "san": "d5", "explanation": "Closes the centre and kicks the knight." },
+        { "san": "Ne7", "explanation": "The knight heads toward the kingside to support ...f5." },
+        { "san": "Ne1", "explanation": "Reroutes the knight to d3, supporting c5, and unblocks the f-pawn." },
+        { "san": "Nd7", "explanation": "Clears the f-pawn for ...f5." },
+        { "san": "Nd3", "explanation": "Supports the c4-c5 queenside break." },
+        { "san": "f5", "explanation": "Black's kingside attack begins." }
+      ]
+    },
+    {
+      "id": "samisch",
+      "name": "Sämisch Variation",
+      "eco": "E87",
+      "description": "White plays f3 to rock-solidly support e4 and often castles queenside for a kingside pawn storm.",
+      "moves": [
+        { "san": "d4", "explanation": "Occupies the centre." },
+        { "san": "Nf6", "explanation": "Controls e4." },
+        { "san": "c4", "explanation": "Gains space." },
+        { "san": "g6", "explanation": "Prepares the fianchetto." },
+        { "san": "Nc3", "explanation": "Prepares e4." },
+        { "san": "Bg7", "explanation": "Long-diagonal bishop." },
+        { "san": "e4", "explanation": "Builds a big centre." },
+        { "san": "d6", "explanation": "Prepares ...e5." },
+        { "san": "f3", "explanation": "Sämisch: supports e4 and prepares Be3 and Qd2 without fearing ...Ng4." },
+        { "san": "O-O", "explanation": "Black castles." },
+        { "san": "Be3", "explanation": "Develops and supports d4." },
+        { "san": "e5", "explanation": "Challenges the centre." },
+        { "san": "d5", "explanation": "Closes the centre, gaining space." },
+        { "san": "Nh5", "explanation": "Prepares ...f5 and eyes the f4-square." },
+        { "san": "Qd2", "explanation": "Connects with Be3 and prepares queenside castling." },
+        { "san": "f5", "explanation": "Strikes at White's centre from the side." },
+        { "san": "O-O-O", "explanation": "Opposite-side castling: a race of attacks." }
+      ]
+    }
+  ]
+}

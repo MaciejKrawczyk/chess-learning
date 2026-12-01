@@ -1,0 +1,14 @@
+{
+  "files": [
+    "caro-kann-defense.json",
+    "english-opening.json",
+    "french-defense.json",
+    "italian-game.json",
+    "kings-indian-defense.json",
+    "london-system.json",
+    "queens-gambit.json",
+    "ruy-lopez.json",
+    "scandinavian-defense.json",
+    "sicilian-defense.json"
+  ]
+}

@@ -1,0 +1,86 @@
+{
+  "$schema": "./schema.json",
+  "id": "french-defense",
+  "name": "French Defense",
+  "eco": "C00",
+  "side": "black",
+  "description": "Black prepares ...d5 with 1...e6, building a solid pawn chain. The price is a sometimes passive light-squared bishop.",
+  "tags": ["e4", "semi-open", "solid"],
+  "sources": [
+    { "title": "Wikipedia – French Defence", "url": "https://en.wikipedia.org/wiki/French_Defence" },
+    { "title": "Lichess – French Defense", "url": "https://lichess.org/opening/French_Defense" },
+    { "title": "Wikibooks – Chess Opening Theory: 1...e6", "url": "https://en.wikibooks.org/wiki/Chess_Opening_Theory/1._e4/1...e6" }
+  ],
+  "variations": [
+    {
+      "id": "advance",
+      "name": "Advance Variation (6.a3 c4)",
+      "eco": "C02",
+      "description": "White grabs space with e5; Black attacks the base of the pawn chain (d4) with ...c5 and ...Qb6.",
+      "moves": [
+        { "san": "e4", "explanation": "Occupies the centre." },
+        { "san": "e6", "explanation": "The French: prepares ...d5 with pawn support." },
+        { "san": "d4", "explanation": "Builds the ideal centre." },
+        { "san": "d5", "explanation": "Challenges e4 immediately." },
+        { "san": "e5", "explanation": "Advance Variation: gains space and cramps Black's kingside." },
+        { "san": "c5", "explanation": "The thematic counter: attacks the base of White's pawn chain." },
+        { "san": "c3", "explanation": "Supports d4 with a pawn." },
+        { "san": "Nc6", "explanation": "Adds pressure on d4." },
+        { "san": "Nf3", "explanation": "Defends d4 a third time." },
+        { "san": "Qb6", "explanation": "Fourth attacker on d4 and pressure on b2." },
+        { "san": "a3", "explanation": "Prepares b4 to gain queenside space." },
+        { "san": "c4", "explanation": "Stops b4 and closes the queenside, gaining space there." },
+        { "san": "Nbd2", "explanation": "Develops; the knight can reroute toward the kingside." },
+        { "san": "Na5", "explanation": "Targets the b3-square and keeps the queenside clamp." }
+      ]
+    },
+    {
+      "id": "winawer",
+      "name": "Winawer Variation",
+      "eco": "C18",
+      "description": "Black pins the c3-knight; after ...Bxc3 White gets the bishop pair and Black gets weak doubled pawns to target.",
+      "moves": [
+        { "san": "e4", "explanation": "Occupies the centre." },
+        { "san": "e6", "explanation": "French Defense." },
+        { "san": "d4", "explanation": "Builds the centre." },
+        { "san": "d5", "explanation": "Challenges e4." },
+        { "san": "Nc3", "explanation": "Defends e4 with a piece." },
+        { "san": "Bb4", "explanation": "Winawer: pins the knight, renewing the threat to e4." },
+        { "san": "e5", "explanation": "Gains space and removes the pawn from attack." },
+        { "san": "c5", "explanation": "Strikes at d4, the base of the chain." },
+        { "san": "a3", "explanation": "Forces Black to decide about the bishop." },
+        { "san": "Bxc3+", "explanation": "Black gives up the bishop pair to double White's pawns." },
+        { "san": "bxc3", "explanation": "White's c-pawns are doubled, but the b-file opens and the dark squares belong to White." },
+        { "san": "Ne7", "explanation": "Develops without blocking the f-pawn and keeps an eye on f5 and c6." },
+        { "san": "Qg4", "explanation": "Attacks g7, the weak point after Black lost the dark-squared bishop." },
+        { "san": "O-O", "explanation": "Black castles to defend g7 with the king." },
+        { "san": "Bd3", "explanation": "Develops and aims at h7 for a kingside attack." },
+        { "san": "Nbc6", "explanation": "Develops and increases the pressure on d4." }
+      ]
+    },
+    {
+      "id": "tarrasch",
+      "name": "Tarrasch Variation (3.Nd2 Nf6)",
+      "eco": "C05",
+      "description": "3.Nd2 avoids the Winawer pin. After 3...Nf6 4.e5 the game resembles the Advance, with Black attacking the chain with ...c5 and ...f6.",
+      "moves": [
+        { "san": "e4", "explanation": "Occupies the centre." },
+        { "san": "e6", "explanation": "French Defense." },
+        { "san": "d4", "explanation": "Builds the centre." },
+        { "san": "d5", "explanation": "Challenges e4." },
+        { "san": "Nd2", "explanation": "Tarrasch: defends e4 without allowing the ...Bb4 pin." },
+        { "san": "Nf6", "explanation": "Attacks e4 and provokes e5." },
+        { "san": "e5", "explanation": "Gains space with tempo." },
+        { "san": "Nfd7", "explanation": "The knight retreats, ready to support ...c5." },
+        { "san": "Bd3", "explanation": "Develops toward the kingside, aiming at h7." },
+        { "san": "c5", "explanation": "Attacks the base of the pawn chain." },
+        { "san": "c3", "explanation": "Supports d4." },
+        { "san": "Nc6", "explanation": "More pressure on d4." },
+        { "san": "Ne2", "explanation": "Keeps f2–f4 possible and protects d4." },
+        { "san": "cxd4", "explanation": "Releases the tension to open the c-file." },
+        { "san": "cxd4", "explanation": "White keeps a pawn on d4." },
+        { "san": "f6", "explanation": "Hits the head of the chain (e5), freeing Black's game." }
+      ]
+    }
+  ]
+}

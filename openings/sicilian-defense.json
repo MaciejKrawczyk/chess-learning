@@ -1,0 +1,87 @@
+{
+  "$schema": "./schema.json",
+  "id": "sicilian-defense",
+  "name": "Sicilian Defense",
+  "eco": "B20",
+  "side": "black",
+  "description": "Black fights for d4 with a flank pawn, creating an unbalanced position. The most popular reply to 1.e4 at master level.",
+  "tags": ["e4", "semi-open", "sharp"],
+  "sources": [
+    { "title": "Wikipedia – Sicilian Defence", "url": "https://en.wikipedia.org/wiki/Sicilian_Defence" },
+    { "title": "Lichess – Sicilian Defense", "url": "https://lichess.org/opening/Sicilian_Defense" },
+    { "title": "Wikibooks – Chess Opening Theory: 1...c5", "url": "https://en.wikibooks.org/wiki/Chess_Opening_Theory/1._e4/1...c5" }
+  ],
+  "variations": [
+    {
+      "id": "najdorf-english-attack",
+      "name": "Najdorf: 6.Be3 e5",
+      "eco": "B90",
+      "description": "The Najdorf's flexible 5...a6 controls b5. Against 6.Be3 Black grabs central space with ...e5.",
+      "moves": [
+        { "san": "e4", "explanation": "Occupies the centre." },
+        { "san": "c5", "explanation": "The Sicilian: controls d4 from the side and creates an asymmetrical position." },
+        { "san": "Nf3", "explanation": "Develops and prepares d4." },
+        { "san": "d6", "explanation": "Controls e5 and prepares ...Nf6 without allowing e5 with tempo." },
+        { "san": "d4", "explanation": "Open Sicilian: White opens the centre for faster development." },
+        { "san": "cxd4", "explanation": "Black trades a flank pawn for a central one, gaining a central pawn majority." },
+        { "san": "Nxd4", "explanation": "Recaptures with a centralised knight." },
+        { "san": "Nf6", "explanation": "Develops with tempo by attacking e4." },
+        { "san": "Nc3", "explanation": "Defends e4 and develops." },
+        { "san": "a6", "explanation": "The Najdorf: stops Nb5 and Bb5, and prepares ...e5 or ...b5." },
+        { "san": "Be3", "explanation": "The English Attack set-up: Be3, f3, Qd2 and O-O-O." },
+        { "san": "e5", "explanation": "Kicks the d4-knight and takes space, accepting a backward d6-pawn." },
+        { "san": "Nb3", "explanation": "The usual retreat, keeping an eye on d4 and c5." },
+        { "san": "Be6", "explanation": "Controls d5, the key square in this structure." },
+        { "san": "f3", "explanation": "Supports e4 and g4, preparing a kingside pawn storm." },
+        { "san": "Be7", "explanation": "Simple development; Black prepares to castle." }
+      ]
+    },
+    {
+      "id": "dragon-yugoslav",
+      "name": "Dragon: Yugoslav Attack",
+      "eco": "B77",
+      "description": "Black fianchettoes the bishop on the long diagonal; White castles queenside and attacks the king with h4-h5. Very sharp.",
+      "moves": [
+        { "san": "e4", "explanation": "Occupies the centre." },
+        { "san": "c5", "explanation": "Sicilian Defense." },
+        { "san": "Nf3", "explanation": "Develops and prepares d4." },
+        { "san": "d6", "explanation": "Controls e5 and prepares ...Nf6." },
+        { "san": "d4", "explanation": "Opens the centre." },
+        { "san": "cxd4", "explanation": "Trades a flank pawn for a central one." },
+        { "san": "Nxd4", "explanation": "Centralised recapture." },
+        { "san": "Nf6", "explanation": "Develops with tempo on e4." },
+        { "san": "Nc3", "explanation": "Defends e4." },
+        { "san": "g6", "explanation": "The Dragon: the bishop will rule the long a1–h8 diagonal." },
+        { "san": "Be3", "explanation": "Develops and prepares Qd2, possibly Bh6 to trade the dragon bishop." },
+        { "san": "Bg7", "explanation": "The 'dragon' bishop, aiming at d4 and the queenside." },
+        { "san": "f3", "explanation": "Stops ...Ng4 hitting the e3-bishop and prepares g4." },
+        { "san": "O-O", "explanation": "Black castles, accepting that White will attack on the kingside." },
+        { "san": "Qd2", "explanation": "Connects with Be3 for Bh6 and prepares queenside castling." },
+        { "san": "Nc6", "explanation": "Develops and pressures the d4-knight." },
+        { "san": "Bc4", "explanation": "Controls d5 and stops ...d5, Black's freeing move." },
+        { "san": "Bd7", "explanation": "Prepares ...Rc8 and ...Ne5 with pressure on the c-file." },
+        { "san": "O-O-O", "explanation": "Opposite-side castling: both sides race to attack the enemy king." }
+      ]
+    },
+    {
+      "id": "alapin",
+      "name": "Alapin Variation (2.c3)",
+      "eco": "B22",
+      "description": "White avoids the Open Sicilian and prepares to build a full centre with d4.",
+      "moves": [
+        { "san": "e4", "explanation": "Occupies the centre." },
+        { "san": "c5", "explanation": "Sicilian Defense." },
+        { "san": "c3", "explanation": "Alapin: prepares d4 so that after ...cxd4 White can recapture with a pawn." },
+        { "san": "Nf6", "explanation": "Immediately attacks e4, since c3 took the natural square from the knight." },
+        { "san": "e5", "explanation": "Gains space with tempo against the knight." },
+        { "san": "Nd5", "explanation": "The knight sits on a strong central square." },
+        { "san": "d4", "explanation": "Builds the centre." },
+        { "san": "cxd4", "explanation": "Trades before White can take on c5." },
+        { "san": "Nf3", "explanation": "Develops; recapturing with the c-pawn can wait." },
+        { "san": "Nc6", "explanation": "Develops and adds pressure on d4 and e5." },
+        { "san": "cxd4", "explanation": "White re-establishes a pawn centre." },
+        { "san": "d6", "explanation": "Challenges the advanced e5-pawn immediately." }
+      ]
+    }
+  ]
+}
