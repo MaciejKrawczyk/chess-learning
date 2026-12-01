@@ -31,7 +31,7 @@ npm run dev
 
 1. formats and lints your staged files (Prettier + ESLint);
 2. validates staged opening files;
-3. runs the type check and the unit tests.
+3. runs the type check, knip (unused files, exports and dependencies) and the unit tests.
 
 A commit that fails is blocked; fix the problem and commit again.
 

@@ -189,6 +189,7 @@ function normalizeVariation(
 /**
  * Normalize and validate one opening file.
  * Returns { opening, errors } where opening has only valid variations (or is null).
+ * @internal Exported for the validator script and the tests; the app uses the loaders below.
  */
 export function normalizeOpening(
   raw: unknown,

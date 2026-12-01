@@ -48,7 +48,7 @@ export interface TrainerViews {
 }
 
 /** Reading `version` makes a computed re-run after the chess position changes. */
-export function trackPosition(state: TrainerState): number {
+function trackPosition(state: TrainerState): number {
   return state.version.value;
 }
 

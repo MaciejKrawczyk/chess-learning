@@ -6,7 +6,7 @@ export const RANDOM: Random = '__random__';
 const STORAGE_KEY = 'opening-trainer';
 const STUDY_VIEW_KEY = 'opening-trainer-study-view';
 
-export const DEFAULT_SETTINGS: Readonly<Settings> = {
+const DEFAULT_SETTINGS: Readonly<Settings> = {
   opening: RANDOM,
   variation: RANDOM,
   side: RANDOM,

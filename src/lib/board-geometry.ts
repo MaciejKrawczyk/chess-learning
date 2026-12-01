@@ -7,7 +7,7 @@ const LAST_INDEX = BOARD_SIZE - 1;
 const PERCENT = 100;
 const FILES = 'abcdefgh';
 /** One square as a percentage of the board width. */
-export const SQUARE_PERCENT = PERCENT / BOARD_SIZE;
+const SQUARE_PERCENT = PERCENT / BOARD_SIZE;
 
 // Arrow shape, in percent of the board width.
 const ARROW_HEAD_LENGTH = 4.2;
@@ -22,7 +22,7 @@ export interface Point {
 }
 
 /** Column/row on screen (0..7, top-left origin) for a square. */
-export function toPoint(square: Square, orientation: Side): Point {
+function toPoint(square: Square, orientation: Side): Point {
   const file = FILES.indexOf(square.charAt(0));
   const rank = Number(square.charAt(1)) - 1;
   return orientation === 'white'

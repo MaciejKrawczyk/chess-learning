@@ -59,11 +59,20 @@ The rules from `eslint-plugin-vue`'s `flat/recommended` set, plus most of its "u
 - typed `ref`s;
 - `useTemplateRef`.
 
+## Unused code: knip
+
+[knip](https://knip.dev/) runs in two modes (`npm run knip`), and both must be clean:
+
+- **default**: the whole project (app, scripts, tests, configs). It finds unused files, exports, types and dependencies, and imports of packages missing from `package.json`.
+- **production + strict**: only the shipped app (`src/`). It finds code that exists only for tests or tools, and dev-only packages used by the app. An export meant only for the validator and tests is marked `@internal`.
+
+This continues NASA rule 6 (smallest scope): anything not used outside its file is not exported. Configuration: [`knip.json`](../knip.json).
+
 ## Formatting and git hooks
 
 - **Prettier** owns formatting (`.prettierrc.json`); `eslint-config-prettier` turns off every lint rule that would conflict.
 - **Husky + lint-staged** pre-commit hook (`.husky/pre-commit`), in this order:
   1. formats and lints staged files;
   2. validates staged opening files;
-  3. runs the full type check and the unit tests.
+  3. runs the full type check, knip and the unit tests.
 - **CI** (`.github/workflows/ci.yml`) runs `npm run check` and the production build.

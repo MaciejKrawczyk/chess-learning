@@ -36,11 +36,12 @@
     "validate": "node scripts/validate.ts",
     "test:unit": "node --test tests/openings.test.ts",
     "test": "npm run validate && npm run test:unit",
-    "check": "run-s format:check lint type-check test",
+    "check": "run-s format:check lint knip type-check test",
     "prepare": "husky",
     "icons": "node scripts/build-icons.ts",
     "changeset": "changeset",
-    "version-packages": "changeset version && npm install --package-lock-only --ignore-scripts && prettier --write CHANGELOG.md"
+    "version-packages": "changeset version && npm install --package-lock-only --ignore-scripts && prettier --write CHANGELOG.md",
+    "knip": "knip && knip --production --strict"
   },
   "dependencies": {
     "@iconify/vue": "^5.0.5",
@@ -64,6 +65,7 @@
     "eslint-plugin-vue": "^10.13.0",
     "husky": "^9.1.7",
     "jiti": "^2.7.0",
+    "knip": "^6.49.0",
     "lint-staged": "^17.6.3",
     "npm-run-all2": "^9.1.0",
     "prettier": "3.10.1",

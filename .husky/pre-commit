@@ -1,7 +1,9 @@
 # Runs before every commit. Fix problems, or the commit is blocked.
 # 1. Staged files: Prettier formatting, strict ESLint (zero warnings), opening validation.
 npx lint-staged
-# 2. Whole project: type check (type errors can come from files you did not change).
+# 2. Whole project: type check and unused code/dependencies (knip). These can be
+#    caused by files you did not change, so they always run on everything.
 npm run type-check
+npm run knip
 # 3. Unit tests (fast, no browser).
 npm run test:unit

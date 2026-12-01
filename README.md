@@ -90,22 +90,23 @@ Included: Italian Game, Ruy Lopez, Sicilian, French, Caro-Kann, Scandinavian, Qu
 
 ## Scripts
 
-| Command                | What it does                                                 |
-| ---------------------- | ------------------------------------------------------------ |
-| `npm run dev`          | Development server with hot reload                           |
-| `npm run build`        | Production build into `dist/` (type check first)             |
-| `npm run preview`      | Serve the production build locally                           |
-| `npm run lint`         | ESLint, very strict, zero warnings allowed                   |
-| `npm run lint:fix`     | ESLint with automatic fixes                                  |
-| `npm run format`       | Format everything with Prettier                              |
-| `npm run format:check` | Check formatting without changing files                      |
-| `npm run type-check`   | Full TypeScript check (`vue-tsc`)                            |
-| `npm run validate`     | Validate all opening files                                   |
-| `npm run test:unit`    | Unit tests (Node's built-in test runner)                     |
-| `npm test`             | Validate openings, then run unit tests                       |
-| `npm run check`        | Everything CI runs: format, lint, types, tests               |
-| `npm run icons`        | Regenerate the bundled icon subset (after upgrading Nuxt UI) |
-| `npx changeset`        | Describe your change for the release notes                   |
+| Command                | What it does                                                            |
+| ---------------------- | ----------------------------------------------------------------------- |
+| `npm run dev`          | Development server with hot reload                                      |
+| `npm run build`        | Production build into `dist/` (type check first)                        |
+| `npm run preview`      | Serve the production build locally                                      |
+| `npm run lint`         | ESLint, very strict, zero warnings allowed                              |
+| `npm run lint:fix`     | ESLint with automatic fixes                                             |
+| `npm run format`       | Format everything with Prettier                                         |
+| `npm run format:check` | Check formatting without changing files                                 |
+| `npm run type-check`   | Full TypeScript check (`vue-tsc`)                                       |
+| `npm run knip`         | Find unused files, exports and dependencies ([knip](https://knip.dev/)) |
+| `npm run validate`     | Validate all opening files                                              |
+| `npm run test:unit`    | Unit tests (Node's built-in test runner)                                |
+| `npm test`             | Validate openings, then run unit tests                                  |
+| `npm run check`        | Everything CI runs: format, lint, knip, types, tests                    |
+| `npm run icons`        | Regenerate the bundled icon subset (after upgrading Nuxt UI)            |
+| `npx changeset`        | Describe your change for the release notes                              |
 
 The built app in `dist/` is static and uses relative paths, so it can be hosted anywhere (for example GitHub Pages).
 
@@ -114,7 +115,8 @@ The built app in `dist/` is static and uses relative paths, so it can be hosted 
 - **ESLint** follows the NASA/JPL "Power of 10" rules and Rust-style safety rules. It uses only rules that ship with ESLint, typescript-eslint and the official Vue plugin. See [`docs/CODE_QUALITY.md`](docs/CODE_QUALITY.md).
 - **TypeScript** runs in strict mode, with extra checks such as `noUncheckedIndexedAccess` and `exactOptionalPropertyTypes`.
 - **Prettier** formats all code.
-- **Husky** pre-commit hook: lints and formats staged files, validates changed openings, then type-checks and runs the unit tests. A commit that fails any of these is blocked.
+- **knip** finds unused files, exports and dependencies, both for the whole project and for the shipped app alone (production mode).
+- **Husky** pre-commit hook: lints and formats staged files, validates changed openings, then type-checks, runs knip and runs the unit tests. A commit that fails any of these is blocked.
 - **CI** (GitHub Actions) runs the same checks plus a production build on every push and pull request.
 - **Release notes** use [Changesets](https://github.com/changesets/changesets). Each pull request adds a short note in `.changeset/`, and [`CHANGELOG.md`](CHANGELOG.md) is generated from them by `npm run version-packages` (run by hand; nothing is released automatically). See [`.changeset/README.md`](.changeset/README.md).
 

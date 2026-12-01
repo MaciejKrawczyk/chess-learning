@@ -5,7 +5,7 @@ export type Side = 'white' | 'black';
 type File = 'a' | 'b' | 'c' | 'd' | 'e' | 'f' | 'g' | 'h';
 type Rank = '1' | '2' | '3' | '4' | '5' | '6' | '7' | '8';
 export type Square = `${File}${Rank}`;
-export type PromotionPiece = 'q' | 'r' | 'b' | 'n';
+type PromotionPiece = 'q' | 'r' | 'b' | 'n';
 
 /** One half-move of a line, after validation. */
 export interface LineMove {
@@ -64,7 +64,7 @@ export interface Arrow extends Move {
 }
 
 /** A piece on the board, as returned by chess.js `board()`. */
-export interface BoardPiece {
+interface BoardPiece {
   square: Square;
   type: 'p' | 'n' | 'b' | 'r' | 'q' | 'k';
   color: 'w' | 'b';
@@ -91,7 +91,7 @@ export type Feedback =
 /** Select value meaning "pick at random". */
 export type Random = '__random__';
 export type SideSetting = Side | 'auto' | Random;
-export type ModeSetting = 'practice' | 'learn';
+type ModeSetting = 'practice' | 'learn';
 
 export interface Settings {
   opening: string;
