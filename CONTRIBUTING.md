@@ -68,14 +68,15 @@ npx changeset
 Choose the bump type and write a sentence or two for users:
 
 - `patch`: fixes, new or corrected opening lines, small UI improvements;
-- `minor`: new features;
-- `major`: big changes in how the app or the opening files work.
+- `minor`: new features, and changes in how the app or the opening files work.
+
+The app is in beta (0.x), so don't use `major` until it reaches 1.0.0.
 
 Commit the new file in `.changeset/` with your change.
 
 Internal changes (CI, tests, refactoring) can use `npx changeset --empty`. CI fails a pull request that has no changeset at all.
 
-Releases are automatic. A GitHub Action keeps a "Release: version packages" pull request open. Merging it bumps the version, writes `CHANGELOG.md`, tags the release and creates a GitHub Release. Details: [`.changeset/README.md`](.changeset/README.md).
+Nothing is released automatically. The maintainer applies the pending changesets with `npm run version-packages` when a new version is wanted. Details: [`.changeset/README.md`](.changeset/README.md).
 
 ## Pull requests
 

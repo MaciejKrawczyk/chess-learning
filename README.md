@@ -1,5 +1,7 @@
 # ♞ Opening Trainer
 
+> **Beta (v0.1.0).** Things may still change; feedback and new openings are welcome.
+
 [![CI](https://github.com/MaciejKrawczyk/chess-learning/actions/workflows/ci.yml/badge.svg)](https://github.com/MaciejKrawczyk/chess-learning/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
@@ -114,7 +116,7 @@ The built app in `dist/` is static and uses relative paths, so it can be hosted 
 - **Prettier** formats all code.
 - **Husky** pre-commit hook: lints and formats staged files, validates changed openings, then type-checks and runs the unit tests. A commit that fails any of these is blocked.
 - **CI** (GitHub Actions) runs the same checks plus a production build on every push and pull request.
-- **Releases** use [Changesets](https://github.com/changesets/changesets). Each pull request adds a short note in `.changeset/`. A bot pull request then bumps the version and generates [`CHANGELOG.md`](CHANGELOG.md), and merging it tags the release. See [`.changeset/README.md`](.changeset/README.md).
+- **Release notes** use [Changesets](https://github.com/changesets/changesets). Each pull request adds a short note in `.changeset/`, and [`CHANGELOG.md`](CHANGELOG.md) is generated from them by `npm run version-packages` (run by hand; nothing is released automatically). See [`.changeset/README.md`](.changeset/README.md).
 
 ## Board look and piece sets
 

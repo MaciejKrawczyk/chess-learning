@@ -12,20 +12,23 @@ npx changeset
 
 Pick the bump type and write one or two sentences for users. Then commit the new file in `.changeset/` together with your change.
 
-- `patch`: fixes, new or corrected opening lines, small UI improvements
-- `minor`: new features (a new mode, a new setting)
-- `major`: big changes that alter how the app is used or how opening files are written
+The app is in **beta (0.x)**. Until 1.0.0, use only these two bump types:
+
+- `patch`: fixes, new or corrected opening lines, small UI improvements;
+- `minor`: new features, and changes that alter how the app is used or how opening files are written.
+
+Don't use `major` during the beta: it would jump straight to 1.0.0. Version 1.0.0 is a deliberate decision for when the app leaves beta.
 
 Changes that users never see (CI, refactoring, tests) don't need a changeset. Use `npx changeset --empty` if a check asks for one anyway.
 
-## Releasing
+## Applying the changesets
 
-A GitHub Action (`.github/workflows/release.yml`) keeps a **"Version Packages"** pull request open on `main`. Merging it does three things:
+Nothing is released automatically. Pending changesets just wait in this folder. When the maintainer decides to cut a version, run:
 
-1. bumps the version in `package.json`;
-2. moves the pending changesets into `CHANGELOG.md`;
-3. creates a git tag such as `v2.0.1`.
+```bash
+npm run version-packages
+```
 
-The app is private, so nothing is published to npm.
+This bumps the version in `package.json`, moves the pending changesets into `CHANGELOG.md` and deletes them. Review and commit the result. The app is private, so nothing is published to npm.
 
 More: [Changesets documentation](https://github.com/changesets/changesets/blob/main/docs/intro-to-using-changesets.md).
