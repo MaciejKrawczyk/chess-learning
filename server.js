@@ -51,7 +51,10 @@ async function handle(req, res) {
   }
 }
 
+export function createServer() {
+  return http.createServer((req, res) => handle(req, res).catch((e) => { res.writeHead(500).end(String(e)); }));
+}
+
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
-  http.createServer((req, res) => handle(req, res).catch((e) => { res.writeHead(500).end(String(e)); }))
-    .listen(PORT, () => console.log(`Opening Trainer: http://localhost:${PORT}  (openings from ${OPENINGS_DIR})`));
+  createServer().listen(PORT, () => console.log(`Opening Trainer: http://localhost:${PORT}  (openings from ${OPENINGS_DIR})`));
 }

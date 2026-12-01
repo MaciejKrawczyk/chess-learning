@@ -1,0 +1,24 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Validate openings and run unit tests
+        run: npm test
+      - name: Check openings/index.json is up to date
+        run: |
+          node scripts/validate.mjs
+          git diff --exit-code openings/index.json || (echo "::error::openings/index.json is out of date. Run 'npm run validate' and commit the result." && exit 1)

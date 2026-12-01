@@ -3,11 +3,23 @@
   "version": "1.0.0",
   "private": true,
   "description": "Learn chess openings by playing both sides of each line on a chess.com-style board.",
+  "keywords": ["chess", "openings", "trainer", "learning", "repertoire"],
+  "homepage": "https://github.com/MaciejKrawczyk/chess-learning#readme",
+  "bugs": "https://github.com/MaciejKrawczyk/chess-learning/issues",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/MaciejKrawczyk/chess-learning.git"
+  },
+  "license": "MIT",
+  "author": "Maciej Krawczyk",
   "type": "module",
+  "engines": {
+    "node": ">=18"
+  },
   "scripts": {
     "start": "node server.js",
     "validate": "node scripts/validate.mjs",
-    "check": "node scripts/validate.mjs --check"
-  },
-  "license": "MIT"
+    "check": "node scripts/validate.mjs --check",
+    "test": "node scripts/validate.mjs --check && node --test tests/openings.test.mjs tests/server.test.mjs"
+  }
 }

@@ -89,7 +89,7 @@ function renderSources() {
   list.innerHTML = '';
   for (const s of state.opening.sources) {
     const li = document.createElement('li');
-    if (s.url) {
+    if (s.url && /^https?:\/\//i.test(s.url)) { // never render javascript: or data: links from JSON files
       const a = document.createElement('a');
       a.href = s.url; a.target = '_blank'; a.rel = 'noopener noreferrer';
       a.textContent = s.title || s.url;

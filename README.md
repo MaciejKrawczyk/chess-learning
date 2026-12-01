@@ -1,5 +1,8 @@
 # ♞ Opening Trainer
 
+[![CI](https://github.com/MaciejKrawczyk/chess-learning/actions/workflows/ci.yml/badge.svg)](https://github.com/MaciejKrawczyk/chess-learning/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+
 Learn chess openings by **playing every move of the line yourself, for both sides**, on a chess.com-style green board. Each move has a short explanation. Wrong moves are rejected and explained, and you can ask for a hint.
 
 ## Quick start
@@ -74,7 +77,24 @@ Pieces are drawn from CSS variables with the same names chess.com uses (`--theme
 
 The bundled set is the open-licensed "cburnett" set. Chess.com's own piece images are their copyrighted assets, so they are not bundled.
 
-## Credits
+## Development
 
-- Chess rules: [chess.js](https://github.com/jhlywa/chess.js) 1.4.0, BSD-2-Clause (`vendor/chess.js.LICENSE`)
+```bash
+npm start      # dev server on http://localhost:8080
+npm test       # validate all openings + unit tests
+```
+
+## Contributing
+
+Contributions are welcome, especially new openings. See [CONTRIBUTING.md](CONTRIBUTING.md) and the [opening authoring guide](docs/AI_OPENING_AUTHORING.md). Please follow the [Code of Conduct](CODE_OF_CONDUCT.md). Report security issues privately as described in [SECURITY.md](SECURITY.md).
+
+## License
+
+The code, opening data and docs are released under the [MIT License](LICENSE).
+
+Bundled third-party files keep their own licenses (details in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)):
+
+- Chess rules: [chess.js](https://github.com/jhlywa/chess.js) 1.4.0, BSD-2-Clause
 - Pieces: "cburnett" by Colin M.L. Burnett, GPLv2+
+
+This project is not affiliated with Chess.com or Lichess.

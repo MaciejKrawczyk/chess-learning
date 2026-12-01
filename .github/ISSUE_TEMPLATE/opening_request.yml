@@ -1,0 +1,32 @@
+name: Opening request or correction
+description: Suggest a new opening or variation, or report a wrong move or explanation
+labels: [openings]
+body:
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Type
+      options:
+        - New opening
+        - New variation of an existing opening
+        - Correction (wrong move, name or explanation)
+    validations:
+      required: true
+  - type: input
+    id: name
+    attributes:
+      label: Opening / variation name and ECO code
+      placeholder: Vienna Game – Vienna Gambit (C29)
+    validations:
+      required: true
+  - type: textarea
+    id: moves
+    attributes:
+      label: Moves or the problem
+      description: The move sequence in SAN, or what is wrong and what it should be.
+      placeholder: 1. e4 e5 2. Nc3 Nf6 3. f4 ...
+  - type: textarea
+    id: sources
+    attributes:
+      label: Sources
+      description: Links to trusted sources that confirm this (see docs/AI_OPENING_AUTHORING.md).
